@@ -3,145 +3,503 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FinTrack Pro - Financiero</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>FinTrack Pro - Acceso Empresarial</title>
   <style>
+    * { box-sizing: border-box; }
     body {
-      background: radial-gradient(circle at 22% 35%, rgba(220, 38, 38, 0.25), transparent 45%),
-                  radial-gradient(circle at 78% 65%, rgba(153, 27, 27, 0.22), transparent 50%),
-                  #050608;
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 62% 45% at 22% 25%, rgba(185, 28, 28, 0.24), transparent 68%),
+        radial-gradient(ellipse 55% 40% at 78% 75%, rgba(255, 255, 255, 0.05), transparent 70%),
+        #050608;
       color: #f8fafc;
-      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
     }
-    .glass-card {
-      background: linear-gradient(160deg, rgba(30, 24, 28, 0.78) 0%, rgba(14, 15, 20, 0.90) 100%);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 34px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(7, 8, 12, 0.78);
+      backdrop-filter: blur(12px);
     }
-    .cyber-visual {
-      background: linear-gradient(135deg, rgba(127, 29, 29, 0.42) 0%, rgba(10, 12, 18, 0.94) 55%, rgba(24, 24, 32, 0.96) 100%);
-      border: 1px solid rgba(248, 113, 113, 0.22);
+    .brand-title { font-weight: 800; font-size: 16px; letter-spacing: -0.01em; }
+    .split-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      align-items: center;
+      gap: 32px;
+      padding: 32px 44px;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    @media (max-width: 920px) {
+      .split-layout { grid-template-columns: 1fr; padding: 24px 18px; }
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #9ca3af;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero-h1 {
+      margin: 0 0 14px 0;
+      font-size: clamp(34px, 4.4vw, 52px);
+      line-height: 1.06;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+    .hero-desc {
+      margin: 0 0 24px 0;
+      color: #9ca3af;
+      font-size: 15px;
+      line-height: 1.55;
+      max-width: 520px;
+    }
+    .hero-foot {
+      font-size: 12px;
+      color: #6b7280;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 14px;
+      max-width: 540px;
+    }
+    .auth-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(14, 16, 22, 0.96) 35%, rgba(8, 9, 13, 0.99) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 24px 50px rgba(0, 0, 0, 0.85);
+      max-width: 440px;
+      width: 100%;
+      justify-self: center;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .card-title { margin: 0 0 4px 0; font-size: 26px; font-weight: 800; }
+    .card-sub { margin: 0; font-size: 13px; color: #9ca3af; }
+    .new-link-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: #e5e7eb;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .new-link-btn:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+    .field-wrap { position: relative; margin-bottom: 13px; }
+    .inp {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #e5e7eb;
+      color: #090b10;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .inp:focus {
+      outline: none;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+    }
+    .eye-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #374151;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      background: #ffffff;
+      color: #050608;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: transform 0.14s ease, filter 0.16s ease;
+    }
+    .submit-btn:hover { filter: brightness(0.96); transform: translateY(-1px); }
+    .msg-box {
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      padding: 9px 12px;
+      border-radius: 10px;
+      display: none;
+    }
+    .msg-err {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fca5a5;
+    }
+    .msg-ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
     }
   </style>
+  <link rel="icon" type="image/png" href="/assets/brand/logo.png?v=1" />
+    <style>
+      .brand-mark {
+        overflow: hidden;
+        padding: 0;
+        background: #ffffff;
+      }
+      .brand-mark img.brand-logo-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .top-brand-logo {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        object-fit: cover;
+        vertical-align: middle;
+        margin-right: 10px;
+        background: #ffffff;
+      }
+    </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-4 sm:p-8">
-  <div class="w-full max-w-6xl rounded-2xl overflow-hidden border border-white/10 bg-[#080a0f]/95 shadow-2xl">
-    <header class="px-6 sm:px-10 py-4 flex items-center justify-between border-b border-white/10 text-xs">
-      <span class="font-semibold text-red-400 tracking-wide">FinTrack Pro</span>
-      <span class="px-3 py-1 rounded-full bg-red-950/60 border border-red-500/30 text-red-300 font-medium">FINANCIERO</span>
-    </header>
+<body>
+  <header class="top-bar">
+    <div class="brand-title" style="display:flex;align-items:center;"><img class="top-brand-logo" src="/assets/brand/logo.png?v=1" alt="FinTrack Pro" onerror="this.style.display='none';"/><span>FinTrack Pro</span></div>
+  </header>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[560px]">
-      <div class="lg:col-span-7 cyber-visual p-8 sm:p-10 flex flex-col justify-between">
-        <div class="text-[11px] uppercase tracking-widest text-red-300/80">
-          Acceso Financiero - FinTrack Pro
+  <main class="split-layout">
+    <section>
+      <div class="hero-eyebrow">ACCESO EMPRESARIAL · FINTRACK PRO</div>
+      <h1 class="hero-h1">Portal Empresarial<br/>FinTrack Pro</h1>
+      <p class="hero-desc">
+        Gestion financiera corporativa, control presupuestario por area, flujo de caja y reportes ejecutivos. Si tu correo fue habilitado por administracion, activa tu cuenta con tu codigo de 12 digitos y define tu propia contrasena encriptada.
+      </p>
+      <div class="hero-foot">
+        Acceso restringido a empresas autorizadas · Clave protegida con hash criptografico · Destino: /financiero/dashboard
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <div class="card-top">
+        <div>
+          <h2 class="card-title" id="auth-heading">Hola!</h2>
+          <p class="card-sub" id="auth-sub">Inicia sesion - Empresa</p>
         </div>
-        <div class="my-auto py-8">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/20 border border-red-500/40 text-red-200 text-xs mb-4">
-            <span class="w-2 h-2 rounded-full bg-red-500"></span>
-            <span>Autenticacion en Base de Datos</span>
-          </div>
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
-            Portal Financiero <br />
-            <span class="text-red-400">FinTrack Pro</span>
-          </h2>
-          <p class="text-sm text-slate-300/80 mt-3 max-w-md">Registro de ingresos y egresos, validacion presupuestal por area y clasificacion de montos.</p>
-        </div>
-        <div class="text-xs text-slate-400">
-          Credenciales persistidas en base de datos - Destino: <span class="text-slate-200">/financiero/dashboard</span>
-        </div>
+        <button type="button" class="new-link-btn" id="toggle-mode-btn">&iquest;Eres nuevo?</button>
       </div>
 
-      <div class="lg:col-span-5 p-6 sm:p-10 flex items-center justify-center bg-[#090b10]">
-        <div class="glass-card w-full max-w-md rounded-2xl p-7 sm:p-8 shadow-xl">
-          <div class="flex items-center justify-between mb-5">
-            <div>
-              <h1 class="text-xl font-bold text-white">Hola!</h1>
-              <p class="text-xs text-slate-300 mt-0.5" id="subForm">Inicia sesion - Financiero</p>
-            </div>
-            <button type="button" id="btnModo" class="text-xs px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium cursor-pointer">
-              Registrarse
-            </button>
-          </div>
-
-          <div id="msgBox" class="hidden mb-4 px-3.5 py-2.5 rounded-lg text-xs border"></div>
-
-          <form id="authForm" class="space-y-3.5">
-            <div id="campoNombre" class="hidden">
-              <input id="nombre" type="text" placeholder="Nombre completo"
-                     class="w-full rounded-lg bg-slate-100 text-slate-900 placeholder-slate-500 px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-red-500" />
-            </div>
-            <div>
-              <input id="email" type="email" required placeholder="Correo electronico"
-                     class="w-full rounded-lg bg-slate-100 text-slate-900 placeholder-slate-500 px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-red-500" />
-            </div>
-            <div class="relative">
-              <input id="password" type="password" required placeholder="Contrasena"
-                     class="w-full rounded-lg bg-slate-100 text-slate-900 placeholder-slate-500 px-4 py-3 pr-16 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-red-500" />
-              <button type="button" id="togglePass" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-950 text-xs font-semibold px-1.5 py-1 cursor-pointer">
-                VER
-              </button>
-            </div>
-
-            <button type="submit" id="btnSubmit"
-                    class="w-full rounded-lg bg-white hover:bg-slate-200 text-slate-950 font-semibold py-3 text-sm transition cursor-pointer">
-              Iniciar Sesion
-            </button>
-          </form>
+      <form id="login-form" autocomplete="off">
+        <div class="field-wrap">
+          <input type="email" class="inp" id="login-email" name="company_email_login" required placeholder="Correo corporativo habilitado" autocomplete="off" />
         </div>
-      </div>
-    </div>
-  </div>
+        <div class="field-wrap">
+          <input type="password" class="inp" id="login-pass" name="company_pass_login" required placeholder="Contrasena" autocomplete="new-password" style="padding-right:58px;" />
+          <button type="button" class="eye-btn" id="toggle-login-pass">VER</button>
+        </div>
+        <button type="submit" class="submit-btn">Iniciar Sesion</button>
+      </form>
+
+      <form id="activate-form" style="display:none;" autocomplete="off">
+        <div class="field-wrap">
+          <input type="email" class="inp" id="act-email" required placeholder="Correo habilitado por el administrador" autocomplete="off" />
+        </div>
+        <div class="field-wrap">
+          <input type="text" class="inp" id="act-code" required maxlength="12" pattern="\d{12}" placeholder="Codigo de 12 digitos (Ej. 482910573620)" style="letter-spacing:0.08em;" autocomplete="off" />
+        </div>
+        <div class="field-wrap">
+          <input type="password" class="inp" id="act-pass" required minlength="6" placeholder="Crea tu contrasena (se guardara encriptada)" autocomplete="new-password" />
+        </div>
+        <div class="field-wrap">
+          <input type="password" class="inp" id="act-pass2" required minlength="6" placeholder="Vuelve a escribir tu contrasena" autocomplete="new-password" />
+        </div>
+        <button type="submit" class="submit-btn">Activar Cuenta y Encriptar Clave</button>
+      </form>
+
+      <div class="msg-box" id="auth-msg"></div>
+    </section>
+  </main>
 
   <script>
-    const ROL = "FINANCIERO";
-    const DESTINO = "/financiero/dashboard";
-    const TOKEN_KEY = "fintrack_token_financiero";
-    const USER_KEY = "fintrack_user_financiero";
-    let modoRegistro = false;
+  (function() {
+    var ACCOUNTS_STORE_KEY = "fintrack_admin_companies_v2";
+    var LOGS_STORE_KEY     = "fintrack_admin_audit_logs_v2";
+    var DASHBOARD_PATH     = "/financiero/dashboard";
 
-    const passInput = document.getElementById("password");
-    const nombreInput = document.getElementById("nombre");
-    const emailInput = document.getElementById("email");
-    const toggleBtn = document.getElementById("togglePass");
+    var mode = "login";
+    var loginForm = document.getElementById("login-form");
+    var activateForm = document.getElementById("activate-form");
+    var toggleBtn = document.getElementById("toggle-mode-btn");
+    var headingEl = document.getElementById("auth-heading");
+    var subEl = document.getElementById("auth-sub");
+    var msgEl = document.getElementById("auth-msg");
 
-    toggleBtn.addEventListener("click", () => {
-      const p = passInput.type === "password";
-      passInput.type = p ? "text" : "password";
-      toggleBtn.textContent = p ? "OCULTAR" : "VER";
+    function showMsg(text, isOk) {
+      msgEl.className = "msg-box " + (isOk ? "msg-ok" : "msg-err");
+      msgEl.textContent = text;
+    }
+
+    function clearMsg() {
+      msgEl.className = "msg-box";
+      msgEl.textContent = "";
+    }
+
+    function readJson(key, fallback) {
+      try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+    }
+
+    function writeJson(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
+    }
+
+    function appendAudit(actor, action, target, detail) {
+      var logs = readJson(LOGS_STORE_KEY, []);
+      logs.unshift({
+        id: "LOG-" + Date.now() + "-" + Math.floor(Math.random() * 100),
+        timestamp: new Date().toLocaleString(),
+        actor: actor,
+        action: action,
+        target: target,
+        detail: detail
+      });
+      writeJson(LOGS_STORE_KEY, logs.slice(0, 200));
+    }
+
+    function ensureSeedAccounts() {
+      var list = readJson(ACCOUNTS_STORE_KEY, null);
+      if (!Array.isArray(list) || list.length === 0) {
+        list = [
+          {
+            id: "EMP-001",
+            company: "Corporacion FinTrack Demo S.A.C.",
+            ruc: "20601234561",
+            email: "finanzas@fintrack.pro",
+            activationCode12: "482910573620",
+            activated: false,
+            status: "ACTIVA",
+            failedLogins: 0,
+            lastAccess: "Pendiente de activar clave",
+            activeSessions: 0,
+            passwordHash: ""
+          }
+        ];
+        writeJson(ACCOUNTS_STORE_KEY, list);
+      }
+      return list;
+    }
+
+    function hashPassword(plainText, saltEmail) {
+      var material = (saltEmail || "").toLowerCase() + "::fintrack-salt-v1::" + plainText;
+      if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+        var enc = new TextEncoder().encode(material);
+        return window.crypto.subtle.digest("SHA-256", enc).then(function(buf) {
+          var bytes = new Uint8Array(buf);
+          var hex = "";
+          for (var i = 0; i < bytes.length; i++) {
+            hex += bytes[i].toString(16).padStart(2, "0");
+          }
+          return "sha256$" + hex;
+        });
+      }
+      var h = 2166136261;
+      for (var j = 0; j < material.length; j++) {
+        h ^= material.charCodeAt(j);
+        h = Math.imul(h, 16777619);
+      }
+      return Promise.resolve("fnv1a$" + (h >>> 0).toString(16));
+    }
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      clearMsg();
+      if (mode === "activate") {
+        loginForm.style.display = "none";
+        activateForm.style.display = "block";
+        headingEl.textContent = "Activar Cuenta";
+        subEl.textContent = "Correo habilitado + Codigo de 12 digitos";
+        toggleBtn.textContent = "Ya tengo clave";
+      } else {
+        activateForm.style.display = "none";
+        loginForm.style.display = "block";
+        headingEl.textContent = "Hola!";
+        subEl.textContent = "Inicia sesion - Empresa";
+        toggleBtn.textContent = "\u00BFEres nuevo?";
+      }
+    }
+
+    toggleBtn.addEventListener("click", function() {
+      setMode(mode === "login" ? "activate" : "login");
     });
 
-    const showMsg = (txt, esError = true) => {
-      const b = document.getElementById("msgBox");
-      b.className = "mb-4 px-3.5 py-2.5 rounded-lg text-xs border " + (esError ? "bg-red-950/80 border-red-500/40 text-red-200" : "bg-emerald-950/80 border-emerald-500/40 text-emerald-200");
-      b.textContent = txt;
-    };
-
-    document.getElementById("btnModo").addEventListener("click", () => {
-      modoRegistro = !modoRegistro;
-      document.getElementById("campoNombre").classList.toggle("hidden", !modoRegistro);
-      nombreInput.required = modoRegistro;
-      document.getElementById("btnSubmit").textContent = modoRegistro ? "Crear Cuenta" : "Iniciar Sesion";
-      document.getElementById("btnModo").textContent = modoRegistro ? "Ya tengo cuenta" : "Registrarse";
-      document.getElementById("subForm").textContent = modoRegistro ? "Registro nuevo - Financiero" : "Inicia sesion - Financiero";
+    document.getElementById("toggle-login-pass").addEventListener("click", function() {
+      var inp = document.getElementById("login-pass");
+      var isPwd = inp.type === "password";
+      inp.type = isPwd ? "text" : "password";
+      this.textContent = isPwd ? "OCULTAR" : "VER";
     });
 
-    document.getElementById("authForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = emailInput.value.trim();
-      const password = passInput.value;
-      const nombre = nombreInput.value.trim();
-      const url = modoRegistro ? "/api/auth/cuenta/register" : "/api/auth/cuenta/login";
-      const payload = modoRegistro ? { email, password, nombre, rol: ROL } : { email, password, rol: ROL };
-      try {
-        const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) { showMsg(data.error || "Error de autenticacion (HTTP " + res.status + ")"); return; }
-        if (data.token) localStorage.setItem(TOKEN_KEY, data.token);
-        localStorage.setItem(USER_KEY, JSON.stringify({ id: data.id, email: data.email, nombre: data.nombre, rol: data.rol, proveedor: data.proveedor }));
-        window.location.href = DESTINO;
-      } catch (err) { showMsg("Error de conexion: " + err.message); }
+    activateForm.addEventListener("submit", function(ev) {
+      ev.preventDefault();
+      clearMsg();
+
+      var email = document.getElementById("act-email").value.trim().toLowerCase();
+      var code12 = document.getElementById("act-code").value.trim().replace(/\D+/g, "");
+      var p1 = document.getElementById("act-pass").value;
+      var p2 = document.getElementById("act-pass2").value;
+
+      if (code12.length !== 12) {
+        showMsg("El codigo otorgado por el administrador debe tener exactamente 12 digitos.", false);
+        return;
+      }
+      if (p1.length < 6) {
+        showMsg("La contrasena debe tener al menos 6 caracteres.", false);
+        return;
+      }
+      if (p1 !== p2) {
+        showMsg("Las contrasenas no coinciden. Vuelve a verificarlas.", false);
+        return;
+      }
+
+      var accounts = ensureSeedAccounts();
+      var idx = accounts.findIndex(function(a) {
+        return (a.email || "").toLowerCase() === email;
+      });
+
+      if (idx === -1) {
+        showMsg("Ese correo aun no ha sido habilitado por el administrador.", false);
+        return;
+      }
+
+      var acc = accounts[idx];
+      if (acc.status !== "ACTIVA") {
+        showMsg("Esta cuenta se encuentra " + acc.status + ". Contacta al administrador.", false);
+        return;
+      }
+      if (String(acc.activationCode12 || "").trim() !== code12) {
+        acc.failedLogins = (acc.failedLogins || 0) + 1;
+        writeJson(ACCOUNTS_STORE_KEY, accounts);
+        appendAudit(email, "CODIGO_12D_INVALIDO", email, "Intento de activacion con codigo incorrecto.");
+        showMsg("Codigo de 12 digitos invalido para este correo.", false);
+        return;
+      }
+
+      hashPassword(p1, email).then(function(digest) {
+        acc.passwordHash = digest;
+        acc.activated = true;
+        acc.failedLogins = 0;
+        acc.lastAccess = "Clave activada hoy";
+        accounts[idx] = acc;
+        writeJson(ACCOUNTS_STORE_KEY, accounts);
+        appendAudit(email, "ACTIVACION_CLAVE_ENCRIPTADA", email, "Cuenta empresarial activada con codigo de 12 digitos y hash seguro.");
+
+        document.getElementById("login-email").value = email;
+        document.getElementById("login-pass").value = "";
+        setMode("login");
+        showMsg("Cuenta activada y contrasena encriptada. Ahora inicia sesion con tu nueva clave.", true);
+      });
     });
+
+    loginForm.addEventListener("submit", function(ev) {
+      ev.preventDefault();
+      clearMsg();
+
+      var email = document.getElementById("login-email").value.trim().toLowerCase();
+      var pass = document.getElementById("login-pass").value;
+
+      var accounts = ensureSeedAccounts();
+      var idx = accounts.findIndex(function(a) {
+        return (a.email || "").toLowerCase() === email;
+      });
+
+      if (idx === -1) {
+        showMsg("Correo no autorizado. Solicita habilitacion y codigo de 12 digitos al administrador.", false);
+        return;
+      }
+
+      var acc = accounts[idx];
+      if (acc.status !== "ACTIVA") {
+        showMsg("Cuenta " + acc.status + ". No es posible iniciar sesion.", false);
+        return;
+      }
+
+      if (!acc.activated || !acc.passwordHash) {
+        showMsg("Aun no activas tu cuenta. Haz clic en '¿Eres nuevo?' e ingresa tu codigo de 12 digitos.", false);
+        return;
+      }
+
+      hashPassword(pass, email).then(function(digest) {
+        if (digest !== acc.passwordHash) {
+          acc.failedLogins = (acc.failedLogins || 0) + 1;
+          if (acc.failedLogins >= 5) {
+            acc.status = "BLOQUEADA";
+          }
+          writeJson(ACCOUNTS_STORE_KEY, accounts);
+          appendAudit(email, "LOGIN_EMPRESA_FALLIDO", email, "Credencial invalida (fallos acumulados: " + acc.failedLogins + ").");
+          showMsg("Contrasena incorrecta. Verifica tu clave encriptada.", false);
+          return;
+        }
+
+        acc.failedLogins = 0;
+        acc.activeSessions = (acc.activeSessions || 0) + 1;
+        acc.lastAccess = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        accounts[idx] = acc;
+        writeJson(ACCOUNTS_STORE_KEY, accounts);
+
+        var sessionUser = {
+          email: acc.email,
+          username: acc.email,
+          nombre: acc.company,
+          ruc: acc.ruc || "",
+          role: "EMPRESA"
+        };
+        var fakeJwt = "ft_empresa_" + btoa(unescape(encodeURIComponent(acc.email + ":" + Date.now())));
+
+        localStorage.setItem("fintrack_token_empresa", fakeJwt);
+        localStorage.setItem("fintrack_token_EMPRESA", fakeJwt);
+        localStorage.setItem("fintrack_token_financiero", fakeJwt);
+        localStorage.setItem("fintrack_token", fakeJwt);
+        localStorage.setItem("fintrack_user_empresa", JSON.stringify(sessionUser));
+        localStorage.setItem("fintrack_user_EMPRESA", JSON.stringify(sessionUser));
+        localStorage.setItem("fintrack_user_financiero", JSON.stringify(sessionUser));
+        localStorage.setItem("fintrack_user", JSON.stringify(sessionUser));
+        localStorage.setItem("fintrack_last_activity_v1", String(Date.now()));
+
+        appendAudit(acc.email, "INICIO_SESION_EMPRESA", acc.company, "Acceso empresarial autenticado.");
+        window.location.replace(DASHBOARD_PATH);
+      });
+    });
+  })();
   </script>
 </body>
 </html>

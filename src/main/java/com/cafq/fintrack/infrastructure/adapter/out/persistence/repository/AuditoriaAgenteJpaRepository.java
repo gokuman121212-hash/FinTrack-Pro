@@ -1,5 +1,6 @@
-package com.fintrack.pro.infrastructure.adapter.out.persistence.springdata;
+package com.cafq.fintrack.infrastructure.adapter.out.persistence.repository;
 
+import com.cafq.fintrack.infrastructure.adapter.out.persistence.entity.AuditoriaAgenteEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 

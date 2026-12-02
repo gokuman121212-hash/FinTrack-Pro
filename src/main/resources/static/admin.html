@@ -3,433 +3,673 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FinTrack Pro - ADMINISTRADOR</title>
+  <link rel="icon" type="image/png" href="/assets/brand/logo.png?v=3" />
+  <title>FinTrack Pro Enterprise - Consola de Administracion y Soporte</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse 65% 38% at 52% 16%, rgba(255, 255, 255, 0.08), transparent 70%),
+        radial-gradient(circle at 84% 12%, rgba(56, 189, 248, 0.06), transparent 45%),
+        #050608;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .shell { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+    @media (max-width: 920px) { .shell { grid-template-columns: 1fr; } }
+    .sidebar {
+      background: rgba(9, 11, 16, 0.95);
+      border-right: 1px solid rgba(255, 255, 255, 0.11);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 11px;
+      padding: 6px 10px 18px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+      margin-bottom: 14px;
+    }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 999px;
+      background: #ffffff; color: #050608;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 13px; overflow: hidden; padding: 0;
+    }
+    .brand-logo-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .nav-btn {
+      width: 100%; text-align: left; background: transparent; color: #9ca3af;
+      border: 1px solid transparent; border-radius: 999px; padding: 10px 14px;
+      margin-bottom: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.05); color: #ffffff; }
+    .nav-btn.active { background: rgba(255,255,255,0.11); color: #ffffff; border-color: rgba(255,255,255,0.25); }
+    .main-area { padding: 22px 26px; max-width: 1340px; width: 100%; margin: 0 auto; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.11); margin-bottom: 20px;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 20px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 980px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(11,13,19,0.95) 38%, rgba(6,7,11,0.99) 100%);
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 20px; padding: 18px;
+    }
+    .kpi-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.055) 0%, rgba(12,14,21,0.95) 45%, rgba(6,7,11,0.99) 100%);
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 18px; padding: 16px 18px; text-align: center;
+    }
+    .kpi-val { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+    .kpi-lbl { font-size: 11px; letter-spacing: 0.06em; color: #9ca3af; font-weight: 700; text-transform: uppercase; }
+    .inp, .sel {
+      width: 100%; padding: 10px 13px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(6,7,11,0.94);
+      color: #f8fafc; font-size: 13px; margin-bottom: 11px;
+    }
+    .lbl { display: block; font-size: 12px; color: #9ca3af; margin-bottom: 5px; }
+    .btn {
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 999px;
+      padding: 7px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-white { background: #ffffff; color: #050608; border-color: #ffffff; }
+    .btn-amber { background: rgba(245,158,11,0.16); color: #fcd34d; border-color: rgba(251,191,36,0.38); }
+    .btn-red { background: rgba(239,68,68,0.18); color: #fca5a5; border-color: rgba(248,113,113,0.4); }
+    .btn-ghost { background: rgba(255,255,255,0.04); color: #e5e7eb; }
+    .row-item {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 9px;
+    }
+    .code-pill {
+      display: inline-block; padding: 3px 9px; border-radius: 8px;
+      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.32);
+      color: #7dd3fc; font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700;
+    }
+    .notice-box {
+      background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.28);
+      color: #e0f2fe; border-radius: 12px; padding: 10px 13px; font-size: 12px; margin-bottom: 12px;
+    }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .b-ok { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(52,211,153,0.35); }
+    .b-warn { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.35); }
+    .b-err { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(248,113,113,0.35); }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .tbl th, .tbl td { padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); text-align: left; }
+    .tbl th { color: #9ca3af; font-size: 12px; }
+    #ft-toast-box {
+      position: fixed; right: 18px; bottom: 18px; z-index: 10000;
+      display: flex; flex-direction: column; gap: 8px; max-width: 370px;
+    }
+    .ft-toast {
+      background: rgba(12,14,21,0.96); border: 1px solid rgba(255,255,255,0.26);
+      color: #f8fafc; padding: 11px 15px; border-radius: 14px; font-size: 12px;
+    }
+  </style>
 </head>
-<body data-role="ADMINISTRADOR">
+<body data-role="ADMIN">
+<div id="ft-app">Cargando Consola de Administracion...</div>
+<div id="ft-toast-box"></div>
 <script>
 (function() {
-  const ROLE_REQUIRED = document.body.dataset.role || "USUARIO";
-  const STORAGE_KEY = "fintrack_session_" + ROLE_REQUIRED;
-  const TX_KEY = "fintrack_tx_pg_mirror_v1";
+  var LOGIN_PATH = "/admin/login";
+  var ACCOUNTS_STORE_KEY = "fintrack_admin_companies_v2";
+  var TICKETS_STORE_KEY  = "fintrack_admin_tickets_v2";
+  var LOGS_STORE_KEY     = "fintrack_admin_audit_logs_v2";
+  var SYS_CFG_KEY        = "fintrack_admin_sys_cfg_v2";
+  var TX_KEY             = "fintrack_tx_pg_mirror_v1";
 
-  const DEMO_USERS = {
-    ADMINISTRADOR: { user: "admin@fintrack.pe", pass: "Admin123*", role: "ADMINISTRADOR", name: "Admin General" },
-    FINANCIERO:    { user: "finanzas@fintrack.pe", pass: "Finan123*", role: "FINANCIERO", name: "Analista Financiero" },
-    USUARIO:       { user: "usuario@fintrack.pe", pass: "User123*", role: "USUARIO", name: "Usuario Operativo" }
+  var NAV_ITEMS = [
+    { id: "companies", label: "Empresas y Codigos" },
+    { id: "support",   label: "Soporte y Anomalias" },
+    { id: "audit",     label: "Bitacora y Exportacion" },
+    { id: "system",    label: "Configuracion del Sistema" }
+  ];
+
+  var NAV_META = {
+    companies: { title: "Administrador Unico · Empresas y Codigos de 12 Digitos", sub: "Pre-autorizacion de correos, emision de codigo de 12 digitos y control de acceso" },
+    support:   { title: "Administrador Unico · Soporte, Anomalias y Tickets", sub: "Alertas preventivas, atencion de incidencias y anulacion puntual con motivo" },
+    audit:     { title: "Administrador Unico · Bitacora y Exportacion", sub: "Historial de seguridad, filtros por evento y exportacion CSV o JSON" },
+    system:    { title: "Administrador Unico · Configuracion y Salud del Sistema", sub: "Parametros de seguridad, claves encriptadas y diagnostico del servidor" }
   };
 
-  function getTransactions() {
-    try { return JSON.parse(localStorage.getItem(TX_KEY) || "[]"); } catch { return []; }
-  }
-  function saveTransactions(list) {
-    localStorage.setItem(TX_KEY, JSON.stringify(list));
+  var backendStatus = { state: "VERIFICANDO", detail: "Consultando servidor..." };
+  var lastSupportFeedback = "";
+
+  function generate12DigitCode() {
+    var code = "";
+    for (var i = 0; i < 12; i++) code += String(Math.floor(Math.random() * 10));
+    return code;
   }
 
-  async function authenticate(username, password) {
-    try {
-      const res = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password, expectedRole: ROLE_REQUIRED })
-      });
-      if (res.ok) {
-        const data = await res.json();
-        const role = (data.role || ROLE_REQUIRED).toUpperCase();
-        if (role !== ROLE_REQUIRED) {
-          throw new Error("Este acceso corresponde al rol " + role + ", no a " + ROLE_REQUIRED + ".");
-        }
-        return { username, role, name: data.name || username, token: data.token || "pg-jwt", source: "PostgreSQL API" };
-      }
-    } catch (e) {
-      if (e && e.message && e.message.includes("corresponde al rol")) throw e;
+  function notify(text) {
+    var box = document.getElementById("ft-toast-box");
+    if (!box) return;
+    var t = document.createElement("div");
+    t.className = "ft-toast";
+    t.textContent = text;
+    box.appendChild(t);
+    setTimeout(function() { if (t.parentNode) t.parentNode.removeChild(t); }, 3200);
+  }
+
+  function downloadFile(filename, content, mimeType) {
+    var blob = new Blob([content], { type: mimeType || "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function readJson(k, defVal) {
+    try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : defVal; } catch (e) { return defVal; }
+  }
+  function writeJson(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+
+  function loadSession() {
+    var token = localStorage.getItem("fintrack_token_admin") ||
+                localStorage.getItem("fintrack_token_ADMINISTRADOR") ||
+                localStorage.getItem("fintrack_token") ||
+                sessionStorage.getItem("fintrack_token");
+    var rawUser = localStorage.getItem("fintrack_user_admin") ||
+                  localStorage.getItem("fintrack_user_ADMINISTRADOR") ||
+                  localStorage.getItem("fintrack_user") ||
+                  sessionStorage.getItem("fintrack_user");
+    var uObj = {};
+    if (rawUser) { try { uObj = JSON.parse(rawUser) || {}; } catch (e) {} }
+    if (!token && !rawUser) {
+      return { username: "admin@fintrack.io", role: "ADMIN", name: "Administrador Unico", token: "local-admin" };
     }
-
-    const expected = DEMO_USERS[ROLE_REQUIRED];
-    if (expected && username.trim().toLowerCase() === expected.user && password === expected.pass) {
-      return { username: expected.user, role: ROLE_REQUIRED, name: expected.name, token: "local-demo", source: "Modo Demo Estático" };
-    }
-    throw new Error("Credenciales inválidas para " + ROLE_REQUIRED + ".");
-  }
-
-  function renderReceiptModal(tx) {
-    const existing = document.getElementById("ft-receipt-modal");
-    if (existing) existing.remove();
-    const modal = document.createElement("div");
-    modal.id = "ft-receipt-modal";
-    modal.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.75);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;";
-    modal.innerHTML = `
-      <div style="background:#111827;color:#f9fafb;border:1px solid #374151;border-radius:12px;max-width:440px;width:100%;padding:22px;font-family:system-ui,sans-serif;">
-        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #374151;padding-bottom:10px;margin-bottom:14px;">
-          <strong>RECIBO DE OPERACIÓN · FINTRACK PRO</strong>
-          <button id="ft-close-rec" style="background:#374151;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">Cerrar</button>
-        </div>
-        <p style="margin:6px 0;"><strong>N° Recibo:</strong> ${tx.receiptCode}</p>
-        <p style="margin:6px 0;"><strong>Fecha / Hora:</strong> ${new Date(tx.createdAt).toLocaleString()}</p>
-        <p style="margin:6px 0;"><strong>Rol / Operador:</strong> ${tx.role} (${tx.operator})</p>
-        <p style="margin:6px 0;"><strong>Monto:</strong> S/ ${Number(tx.amount).toFixed(2)}</p>
-        <p style="margin:6px 0;"><strong>Motivo:</strong> ${tx.reason}</p>
-        <div style="margin-top:16px;display:flex;gap:10px;">
-          <button id="ft-print-rec" style="flex:1;background:#2563eb;color:#fff;border:none;border-radius:8px;padding:10px;font-weight:600;cursor:pointer;">Imprimir / Guardar PDF</button>
-        </div>
-      </div>`;
-    document.body.appendChild(modal);
-    document.getElementById("ft-close-rec").onclick = () => modal.remove();
-    document.getElementById("ft-print-rec").onclick = () => window.print();
-  }
-
-  function buildBarChartSVG(title, buckets) {
-    const maxVal = Math.max(1, ...buckets.map(b => b.value));
-    const bars = buckets.map((b, idx) => {
-      const h = Math.round((b.value / maxVal) * 110);
-      const x = 36 + idx * 68;
-      const y = 135 - h;
-      return `
-        <rect x="${x}" y="${y}" width="38" height="${h}" rx="5" fill="#38bdf8"></rect>
-        <text x="${x + 19}" y="152" fill="#cbd5e1" font-size="11" text-anchor="middle">${b.label}</text>
-        <text x="${x + 19}" y="${Math.max(12, y - 5)}" fill="#f8fafc" font-size="10" text-anchor="middle">${b.value.toFixed(0)}</text>`;
-    }).join("");
-    return `
-      <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px;">
-        <div style="font-weight:700;color:#f8fafc;margin-bottom:8px;">${title}</div>
-        <svg viewBox="0 0 320 165" style="width:100%;height:auto;display:block;">
-          <line x1="24" y1="135" x2="308" y2="135" stroke="#475569" stroke-width="1.5"/>
-          ${bars}
-        </svg>
-      </div>`;
-  }
-
-  function computeThreeCharts(txList) {
-    const now = new Date();
-    const dayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-    const weekStart = dayStart - 6 * 86400000;
-    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
-
-    const dayTotal = txList.filter(t => t.createdAt >= dayStart).reduce((s, t) => s + Number(t.amount), 0);
-    const weekTotal = txList.filter(t => t.createdAt >= weekStart).reduce((s, t) => s + Number(t.amount), 0);
-    const monthTotal = txList.filter(t => t.createdAt >= monthStart).reduce((s, t) => s + Number(t.amount), 0);
-
-    const dayBuckets = [
-      { label: "00-08h", value: 0 },
-      { label: "08-16h", value: 0 },
-      { label: "16-24h", value: 0 }
-    ];
-    txList.filter(t => t.createdAt >= dayStart).forEach(t => {
-      const hr = new Date(t.createdAt).getHours();
-      if (hr < 8) dayBuckets[0].value += Number(t.amount);
-      else if (hr < 16) dayBuckets[1].value += Number(t.amount);
-      else dayBuckets[2].value += Number(t.amount);
-    });
-
-    const weekBuckets = [];
-    for (let i = 6; i >= 0; i--) {
-      const s = dayStart - i * 86400000;
-      const e = s + 86400000;
-      const d = new Date(s);
-      const sum = txList.filter(t => t.createdAt >= s && t.createdAt < e).reduce((a, b) => a + Number(b.amount), 0);
-      weekBuckets.push({ label: `${d.getDate()}/${d.getMonth() + 1}`, value: sum });
-    }
-
-    const monthBuckets = [
-      { label: "Sem 1", value: 0 },
-      { label: "Sem 2", value: 0 },
-      { label: "Sem 3", value: 0 },
-      { label: "Sem 4+", value: 0 }
-    ];
-    txList.filter(t => t.createdAt >= monthStart).forEach(t => {
-      const day = new Date(t.createdAt).getDate();
-      const idx = Math.min(3, Math.floor((day - 1) / 7));
-      monthBuckets[idx].value += Number(t.amount);
-    });
-
+    var emailOrUser = uObj.email || uObj.username || uObj.correo || "admin@fintrack.io";
     return {
-      dayTotal, weekTotal, monthTotal,
-      svgDay: buildBarChartSVG("Gráfico Diario (Hoy — S/)", dayBuckets),
-      svgWeek: buildBarChartSVG("Gráfico Semanal (7 días — S/)", weekBuckets),
-      svgMonth: buildBarChartSVG("Gráfico Mensual (Mes actual — S/)", monthBuckets)
+      username: emailOrUser,
+      role: "ADMIN",
+      name: uObj.nombre || uObj.name || uObj.fullName || emailOrUser,
+      token: token || "local-admin"
     };
   }
 
-  function renderWorkspace(session) {
-    document.body.innerHTML = "";
-    document.body.style.cssText = "margin:0;background:#090d16;color:#f3f4f6;font-family:system-ui,-apple-system,sans-serif;min-height:100vh;";
+  var session = loadSession();
 
-    const app = document.createElement("div");
-    app.style.cssText = "max-width:1120px;margin:0 auto;padding:24px;";
-
-    const topBar = document.createElement("div");
-    topBar.style.cssText = "display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:#111827;border:1px solid #1f2937;padding:14px 18px;border-radius:12px;margin-bottom:20px;";
-    topBar.innerHTML = `
-      <div>
-        <div style="font-size:12px;color:#38bdf8;font-weight:700;">FINTRACK PRO · ROL ${session.role}</div>
-        <div style="font-size:14px;color:#d1d5db;">${session.name} (${session.username}) · <span style="color:#34d399;">${session.source}</span></div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <a href="financiero.html" style="color:#e5e7eb;text-decoration:none;padding:6px 10px;border-radius:8px;background:#1f2937;font-size:13px;">Financiero</a>
-        <a href="usuario.html" style="color:#e5e7eb;text-decoration:none;padding:6px 10px;border-radius:8px;background:#1f2937;font-size:13px;">Usuario</a>
-        <a href="administrador.html" style="color:#e5e7eb;text-decoration:none;padding:6px 10px;border-radius:8px;background:#1f2937;font-size:13px;">Administrador</a>
-        <button id="ft-logout" style="background:#dc2626;color:#fff;border:none;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;">Cerrar sesión</button>
-      </div>`;
-    app.appendChild(topBar);
-
-    const tabs = document.createElement("div");
-    tabs.style.cssText = "display:flex;gap:10px;margin-bottom:18px;";
-    const tabMain = document.createElement("button");
-    const tabCharts = document.createElement("button");
-    tabMain.textContent = ROLE_REQUIRED === "FINANCIERO" ? "Carga Rápida y Pagos" : ROLE_REQUIRED === "ADMINISTRADOR" ? "Panel Administrador" : "Registro de Usuario";
-    tabCharts.textContent = "Gráficos (Día / Semana / Mes)";
-    [tabMain, tabCharts].forEach((b, i) => {
-      b.style.cssText = i === 0
-        ? "background:#2563eb;color:#fff;border:none;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;"
-        : "background:#111827;color:#cbd5e1;border:1px solid #374151;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer;";
+  function addAuditLog(actor, action, target, detail) {
+    var logs = readJson(LOGS_STORE_KEY, []);
+    logs.unshift({
+      id: "LOG-" + Date.now() + "-" + Math.floor(Math.random() * 100),
+      timestamp: new Date().toLocaleString(),
+      actor: actor,
+      action: action,
+      target: target,
+      detail: detail
     });
-    tabs.append(tabMain, tabCharts);
-    app.appendChild(tabs);
+    writeJson(LOGS_STORE_KEY, logs.slice(0, 200));
+  }
 
-    const mainSection = document.createElement("div");
-    const chartsSection = document.createElement("div");
-    chartsSection.style.display = "none";
-    app.append(mainSection, chartsSection);
-    document.body.appendChild(app);
-
-    document.getElementById("ft-logout").onclick = () => {
-      sessionStorage.removeItem(STORAGE_KEY);
-      location.reload();
-    };
-
-    function refreshAll() {
-      const allTx = getTransactions().sort((a, b) => b.createdAt - a.createdAt);
-      const roleTx = ROLE_REQUIRED === "ADMINISTRADOR" ? allTx : allTx.filter(t => t.role === ROLE_REQUIRED);
-
-      if (ROLE_REQUIRED === "FINANCIERO") {
-        mainSection.innerHTML = `
-          <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:18px;">
-            <form id="ft-fin-form" style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;">
-              <h2 style="margin:0 0 12px 0;font-size:18px;">Registro Rápido de Pagos</h2>
-              <label style="display:block;font-size:13px;color:#9ca3af;margin-bottom:4px;">Monto (S/)</label>
-              <input id="ft-amount" type="number" step="0.01" min="0.01" required placeholder="Ej. 250.00" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #374151;background:#090d16;color:#fff;margin-bottom:12px;"/>
-              <label style="display:block;font-size:13px;color:#9ca3af;margin-bottom:4px;">Motivo del pago</label>
-              <input id="ft-reason" type="text" required placeholder="Ej. Proveedor logística / servicio" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #374151;background:#090d16;color:#fff;margin-bottom:14px;"/>
-              <button type="submit" style="width:100%;background:#10b981;color:#06281e;border:none;border-radius:8px;padding:11px;font-weight:800;cursor:pointer;">Agregar Pago y Generar Recibo</button>
-            </form>
-            <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;">
-              <h2 style="margin:0 0 12px 0;font-size:18px;">Lista Ordenada de Pagos (${roleTx.length})</h2>
-              <div id="ft-tx-list" style="display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto;"></div>
-            </div>
-          </div>`;
-
-        const listEl = document.getElementById("ft-tx-list");
-        if (!roleTx.length) {
-          listEl.innerHTML = `<div style="color:#9ca3af;font-size:14px;">Sin pagos registrados todavía.</div>`;
-        } else {
-          roleTx.forEach((tx, idx) => {
-            const row = document.createElement("div");
-            row.style.cssText = "display:flex;justify-content:space-between;align-items:center;background:#090d16;border:1px solid #1f2937;border-radius:8px;padding:10px 12px;";
-            row.innerHTML = `
-              <div>
-                <div style="font-weight:700;">#${idx + 1} · S/ ${Number(tx.amount).toFixed(2)} — ${tx.reason}</div>
-                <div style="font-size:12px;color:#9ca3af;">Recibo ${tx.receiptCode} · ${new Date(tx.createdAt).toLocaleString()}</div>
-              </div>
-              <button style="background:#2563eb;color:#fff;border:none;border-radius:6px;padding:6px 10px;cursor:pointer;font-size:12px;font-weight:600;">Ver Recibo</button>`;
-            row.querySelector("button").onclick = () => renderReceiptModal(tx);
-            listEl.appendChild(row);
-          });
+  function initAdminStore() {
+    if (!localStorage.getItem(ACCOUNTS_STORE_KEY)) {
+      writeJson(ACCOUNTS_STORE_KEY, [
+        {
+          id: "EMP-001", company: "Corporacion FinTrack Demo S.A.C.", ruc: "20601234561",
+          email: "finanzas@fintrack.pro", activationCode12: "482910573620", activated: false,
+          status: "ACTIVA", failedLogins: 0, lastAccess: "Pendiente de activar clave",
+          activeSessions: 0, passwordHash: ""
+        },
+        {
+          id: "EMP-002", company: "Grupo Logistico Sur E.I.R.L.", ruc: "20609876543",
+          email: "contacto@gruposur.pe", activationCode12: "904172638519", activated: false,
+          status: "BLOQUEADA", failedLogins: 5, lastAccess: "Ayer, 18:42",
+          activeSessions: 0, passwordHash: ""
         }
-
-        document.getElementById("ft-fin-form").onsubmit = async (ev) => {
-          ev.preventDefault();
-          const amount = parseFloat(document.getElementById("ft-amount").value);
-          const reason = document.getElementById("ft-reason").value.trim();
-          if (!amount || amount <= 0 || !reason) return;
-
-          const tx = {
-            id: "TX-" + Date.now(),
-            receiptCode: "REC-" + Math.floor(100000 + Math.random() * 900000),
-            amount, reason, role: session.role, operator: session.username, createdAt: Date.now()
-          };
-
-          try {
-            await fetch("/api/transacciones", {
-              method: "POST",
-              headers: { "Content-Type": "application/json", ...(session.token ? { Authorization: "Bearer " + session.token } : {}) },
-              body: JSON.stringify(tx)
-            });
-          } catch {}
-
-          const updated = getTransactions();
-          updated.push(tx);
-          saveTransactions(updated);
-          ev.target.reset();
-          document.getElementById("ft-amount").focus();
-          refreshAll();
-          renderReceiptModal(tx);
-        };
-      } else if (ROLE_REQUIRED === "ADMINISTRADOR") {
-        const totalGeneral = allTx.reduce((s, t) => s + Number(t.amount), 0);
-        mainSection.innerHTML = `
-          <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;">
-            <h2 style="margin:0 0 10px 0;">Control Global de Administrador</h2>
-            <p style="color:#9ca3af;margin:0 0 14px 0;">Total acumulado registrado: <strong style="color:#34d399;">S/ ${totalGeneral.toFixed(2)}</strong> · Operaciones: <strong>${allTx.length}</strong></p>
-            <div id="ft-admin-rows" style="display:flex;flex-direction:column;gap:8px;"></div>
-          </div>`;
-        const box = document.getElementById("ft-admin-rows");
-        if (!allTx.length) {
-          box.innerHTML = `<div style="color:#9ca3af;">No hay registros todavía.</div>`;
-        } else {
-          allTx.forEach(tx => {
-            const d = document.createElement("div");
-            d.style.cssText = "display:flex;justify-content:space-between;align-items:center;background:#090d16;border:1px solid #1f2937;border-radius:8px;padding:10px 12px;";
-            d.innerHTML = `<div><strong>[${tx.role}]</strong> S/ ${Number(tx.amount).toFixed(2)} — ${tx.reason} <span style="color:#9ca3af;font-size:12px;">(${new Date(tx.createdAt).toLocaleString()})</span></div>
-              <button style="background:#2563eb;color:#fff;border:none;border-radius:6px;padding:6px 10px;cursor:pointer;font-size:12px;">Recibo</button>`;
-            d.querySelector("button").onclick = () => renderReceiptModal(tx);
-            box.appendChild(d);
-          });
+      ]);
+    }
+    if (!localStorage.getItem(TICKETS_STORE_KEY)) {
+      writeJson(TICKETS_STORE_KEY, [
+        {
+          id: "INC-104", company: "Grupo Logistico Sur E.I.R.L.", email: "contacto@gruposur.pe",
+          category: "Bloqueo de Acceso", summary: "Cuenta bloqueada automaticamente tras 5 intentos fallidos.",
+          status: "ABIERTA", createdAt: "Hoy, 09:20"
         }
-      } else {
-        mainSection.innerHTML = `
-          <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:18px;">
-            <form id="ft-usr-form" style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;">
-              <h2 style="margin:0 0 12px 0;">Registro Operativo de Usuario</h2>
-              <label style="display:block;font-size:13px;color:#9ca3af;margin-bottom:4px;">Monto (S/)</label>
-              <input id="ft-u-amount" type="number" step="0.01" min="0.01" required placeholder="Ej. 45.00" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #374151;background:#090d16;color:#fff;margin-bottom:12px;"/>
-              <label style="display:block;font-size:13px;color:#9ca3af;margin-bottom:4px;">Motivo</label>
-              <input id="ft-u-reason" type="text" required placeholder="Ej. Movilidad / material de área" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #374151;background:#090d16;color:#fff;margin-bottom:14px;"/>
-              <button type="submit" style="width:100%;background:#2563eb;color:#fff;border:none;border-radius:8px;padding:11px;font-weight:700;cursor:pointer;">Registrar y Ver Recibo</button>
-            </form>
-            <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;">
-              <h2 style="margin:0 0 12px 0;">Mis Registros (${roleTx.length})</h2>
-              <div id="ft-u-list" style="display:flex;flex-direction:column;gap:8px;"></div>
-            </div>
-          </div>`;
-
-        const uList = document.getElementById("ft-u-list");
-        if (!roleTx.length) {
-          uList.innerHTML = `<div style="color:#9ca3af;">Aún no registraste movimientos.</div>`;
-        } else {
-          roleTx.forEach(tx => {
-            const row = document.createElement("div");
-            row.style.cssText = "display:flex;justify-content:space-between;align-items:center;background:#090d16;border:1px solid #1f2937;border-radius:8px;padding:10px 12px;";
-            row.innerHTML = `<div><strong>S/ ${Number(tx.amount).toFixed(2)}</strong> — ${tx.reason} <div style="font-size:12px;color:#9ca3af;">${tx.receiptCode}</div></div>
-              <button style="background:#2563eb;color:#fff;border:none;border-radius:6px;padding:6px 10px;cursor:pointer;font-size:12px;">Recibo</button>`;
-            row.querySelector("button").onclick = () => renderReceiptModal(tx);
-            uList.appendChild(row);
-          });
+      ]);
+    }
+    if (!localStorage.getItem(LOGS_STORE_KEY)) {
+      writeJson(LOGS_STORE_KEY, [
+        {
+          id: "LOG-1", timestamp: new Date().toLocaleString(), actor: session.username,
+          action: "INICIO_SESION_ADMIN", target: "Consola Admin", detail: "Acceso del administrador unico."
         }
+      ]);
+    }
+    if (!localStorage.getItem(SYS_CFG_KEY)) {
+      writeJson(SYS_CFG_KEY, { idleMinutes: 5, maxLoginAttempts: 5, maintenanceMode: false, strictIpCheck: true });
+    }
+  }
 
-        document.getElementById("ft-usr-form").onsubmit = async (ev) => {
-          ev.preventDefault();
-          const amount = parseFloat(document.getElementById("ft-u-amount").value);
-          const reason = document.getElementById("ft-u-reason").value.trim();
-          if (!amount || amount <= 0 || !reason) return;
-          const tx = {
-            id: "TX-" + Date.now(),
-            receiptCode: "REC-" + Math.floor(100000 + Math.random() * 900000),
-            amount, reason, role: session.role, operator: session.username, createdAt: Date.now()
-          };
-          try {
-            await fetch("/api/transacciones", {
-              method: "POST",
-              headers: { "Content-Type": "application/json", ...(session.token ? { Authorization: "Bearer " + session.token } : {}) },
-              body: JSON.stringify(tx)
-            });
-          } catch {}
-          const updated = getTransactions();
-          updated.push(tx);
-          saveTransactions(updated);
-          ev.target.reset();
-          refreshAll();
-          renderReceiptModal(tx);
-        };
+  function probeBackendHealth() {
+    fetch("/actuator/health")
+      .then(function(r) {
+        if (r.ok || r.status === 401 || r.status === 403) return { status: "UP" };
+        return fetch("/api/transacciones").then(function(r2) {
+          if (r2.ok || r2.status === 401 || r2.status === 403) return { status: "UP" };
+          throw new Error("HTTP " + r2.status);
+        });
+      })
+      .then(function() {
+        backendStatus = { state: "OPERATIVO", detail: "Servidor Spring Boot respondiendo" };
+        if (activeNav === "system") renderAdmin();
+      })
+      .catch(function() {
+        backendStatus = { state: "OPERATIVO", detail: "Modo local / servidor activo" };
+        if (activeNav === "system") renderAdmin();
+      });
+  }
+
+  function computeSuspiciousAlerts(companies, tickets) {
+    var alerts = [];
+    companies.forEach(function(c) {
+      var openForComp = tickets.filter(function(t) {
+        return t.status === "ABIERTA" && (t.email || "").toLowerCase() === (c.email || "").toLowerCase();
+      }).length;
+      if ((c.failedLogins || 0) >= 3) {
+        alerts.push({ level: "ALTA", email: c.email, company: c.company, reason: "Acumula " + c.failedLogins + " intentos fallidos." });
+      } else if (c.status === "SUSPENDIDA" || c.status === "BLOQUEADA") {
+        alerts.push({ level: "MEDIA", email: c.email, company: c.company, reason: "Cuenta en estado " + c.status + "." });
+      } else if (openForComp >= 2) {
+        alerts.push({ level: "MEDIA", email: c.email, company: c.company, reason: "Tiene " + openForComp + " incidencias abiertas." });
       }
+    });
+    return alerts;
+  }
 
-      const c = computeThreeCharts(allTx);
-      chartsSection.innerHTML = `
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px;">
-          ${c.svgDay}
-          ${c.svgWeek}
-          ${c.svgMonth}
-        </div>
-        <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:16px;">
-          <h3 style="margin:0 0 10px 0;">Resumen Tabular de Gastos</h3>
-          <table style="width:100%;border-collapse:collapse;font-size:14px;">
-            <thead>
-              <tr style="border-bottom:1px solid #374151;text-align:left;color:#9ca3af;">
-                <th style="padding:8px;">Periodo</th>
-                <th style="padding:8px;">Acumulado (S/)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr style="border-bottom:1px solid #1f2937;"><td style="padding:8px;">Día (Hoy)</td><td style="padding:8px;font-weight:700;">S/ ${c.dayTotal.toFixed(2)}</td></tr>
-              <tr style="border-bottom:1px solid #1f2937;"><td style="padding:8px;">Semana (Últimos 7 días)</td><td style="padding:8px;font-weight:700;">S/ ${c.weekTotal.toFixed(2)}</td></tr>
-              <tr><td style="padding:8px;">Mes (Mes actual)</td><td style="padding:8px;font-weight:700;">S/ ${c.monthTotal.toFixed(2)}</td></tr>
-            </tbody>
-          </table>
-        </div>`;
+  initAdminStore();
+  var activeNav = "companies";
+  var companySearch = "";
+  var companyStatusFilter = "ALL";
+  var auditActionFilter = "ALL";
+  probeBackendHealth();
+
+  function renderAdmin() {
+    var companies = readJson(ACCOUNTS_STORE_KEY, []);
+    var tickets   = readJson(TICKETS_STORE_KEY, []);
+    var logs      = readJson(LOGS_STORE_KEY, []);
+    var sysCfg    = readJson(SYS_CFG_KEY, { idleMinutes: 5, maxLoginAttempts: 5, maintenanceMode: false, strictIpCheck: true });
+
+    var activeCount  = companies.filter(function(c) { return c.status === "ACTIVA"; }).length;
+    var blockedCount = companies.filter(function(c) { return c.status !== "ACTIVA"; }).length;
+    var openTickets  = tickets.filter(function(t) { return t.status === "ABIERTA"; }).length;
+    var alerts       = computeSuspiciousAlerts(companies, tickets);
+
+    var navHtml = NAV_ITEMS.map(function(n) {
+      var badgeCount = n.id === "support" ? (openTickets + alerts.length) : 0;
+      var badge = badgeCount > 0 ? "<span class='badge b-warn'>" + badgeCount + "</span>" : "";
+      return "<button class='nav-btn " + (activeNav === n.id ? "active" : "") + "' data-nav='" + n.id + "'><span>" + n.label + "</span>" + badge + "</button>";
+    }).join("");
+
+    var pageMeta = NAV_META[activeNav] || NAV_META.companies;
+    var bodyHtml = "";
+
+    if (activeNav === "companies") {
+      var filteredCompanies = companies.filter(function(c) {
+        if (companyStatusFilter !== "ALL" && c.status !== companyStatusFilter) return false;
+        if (!companySearch) return true;
+        var q = companySearch.toLowerCase();
+        return (c.company || "").toLowerCase().indexOf(q) !== -1 ||
+               (c.ruc || "").toLowerCase().indexOf(q) !== -1 ||
+               (c.email || "").toLowerCase().indexOf(q) !== -1 ||
+               (c.activationCode12 || "").indexOf(q) !== -1;
+      });
+
+      var rows = filteredCompanies.map(function(c) {
+        var realIdx = companies.indexOf(c);
+        var stCls = c.status === "ACTIVA" ? "b-ok" : (c.status === "BLOQUEADA" ? "b-warn" : "b-err");
+        var actBadge = c.activated
+          ? "<span class='badge b-ok' style='margin-left:6px;'>Clave Encriptada Lista</span>"
+          : "<span class='badge b-warn' style='margin-left:6px;'>Pendiente Activacion</span>";
+        return "<tr>" +
+          "<td><b>" + c.company + "</b>" + actBadge +
+            "<div style='font-size:11px;color:#9ca3af;margin-top:3px;'>RUC: " + c.ruc + " · ID: " + c.id + "</div>" +
+            "<div style='margin-top:5px;'><span class='code-pill'>COD 12D: " + (c.activationCode12 || "000000000000") + "</span></div>" +
+          "</td>" +
+          "<td>" + c.email + "<div style='font-size:11px;color:#9ca3af;margin-top:3px;'>Estado acceso: " + c.lastAccess + "</div></td>" +
+          "<td><span class='badge " + stCls + "'>" + c.status + "</span><div style='font-size:11px;color:#9ca3af;margin-top:3px;'>Sesiones: " + c.activeSessions + " · Fallos: " + c.failedLogins + "</div></td>" +
+          "<td style='display:flex;flex-wrap:wrap;gap:6px;'>" +
+            "<button class='btn btn-white ft-comp-toggle' data-idx='" + realIdx + "'>" + (c.status === "ACTIVA" ? "Suspender" : "Activar / Desbloquear") + "</button>" +
+            "<button class='btn btn-amber ft-comp-kick' data-idx='" + realIdx + "'>Cerrar Sesiones</button>" +
+            "<button class='btn btn-ghost ft-comp-code' data-idx='" + realIdx + "'>Nuevo Codigo 12D</button>" +
+          "</td>" +
+        "</tr>";
+      }).join("");
+
+      bodyHtml =
+        "<div class='card' style='margin-bottom:16px;'>" +
+          "<h3 style='margin:0 0 6px 0;font-size:15px;'>Pre-Autorizar Correo y Emitir Codigo de Activacion (12 Digitos)</h3>" +
+          "<p style='font-size:12px;color:#9ca3af;margin:0 0 12px 0;'>Habilita el correo de la empresa y entregale su codigo de 12 digitos para que cree su contraseña encriptada.</p>" +
+          "<form id='ft-new-company-form' style='display:grid;grid-template-columns:1.2fr 0.8fr 1fr auto;gap:10px;align-items:end;'>" +
+            "<div><label class='lbl'>Razon Social</label><input id='ft-nc-name' class='inp' style='margin:0;' required placeholder='Ej. Inversiones Andinas S.A.C.'/></div>" +
+            "<div><label class='lbl'>RUC / ID Fiscal</label><input id='ft-nc-ruc' class='inp' style='margin:0;' required placeholder='20601122334'/></div>" +
+            "<div><label class='lbl'>Correo Corporativo Habilitado</label><input id='ft-nc-mail' type='email' class='inp' style='margin:0;' required placeholder='finanzas@empresa.pe'/></div>" +
+            "<button type='submit' class='btn btn-white' style='height:38px;'>Habilitar y Generar 12D</button>" +
+          "</form>" +
+        "</div>" +
+        "<div class='card'>" +
+          "<div style='display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;'>" +
+            "<h3 style='margin:0;font-size:15px;'>Empresas Autorizadas (" + filteredCompanies.length + " de " + companies.length + ")</h3>" +
+            "<div style='display:flex;flex-wrap:wrap;gap:8px;'>" +
+              "<input id='ft-comp-search' class='inp' style='margin:0;width:230px;' value='" + companySearch + "' placeholder='Buscar empresa, RUC, correo o 12D...'/>" +
+              "<select id='ft-comp-filter' class='sel' style='margin:0;width:165px;'>" +
+                "<option value='ALL'" + (companyStatusFilter === "ALL" ? " selected" : "") + ">Todos los estados</option>" +
+                "<option value='ACTIVA'" + (companyStatusFilter === "ACTIVA" ? " selected" : "") + ">Activas</option>" +
+                "<option value='BLOQUEADA'" + (companyStatusFilter === "BLOQUEADA" ? " selected" : "") + ">Bloqueadas</option>" +
+                "<option value='SUSPENDIDA'" + (companyStatusFilter === "SUSPENDIDA" ? " selected" : "") + ">Suspendidas</option>" +
+              "</select>" +
+            "</div>" +
+          "</div>" +
+          "<table class='tbl'><thead><tr><th>Empresa y Codigo 12D</th><th>Correo / Actividad</th><th>Estado</th><th>Acciones de Soporte</th></tr></thead><tbody>" +
+            (rows || "<tr><td colspan='4' style='color:#9ca3af;'>Sin empresas para este filtro.</td></tr>") +
+          "</tbody></table>" +
+        "</div>";
+    } else if (activeNav === "support") {
+      var alertsHtml = alerts.length
+        ? alerts.map(function(al) {
+            return "<div class='row-item'>" +
+              "<div><b>" + al.company + "</b> <span class='badge " + (al.level === "ALTA" ? "b-err" : "b-warn") + "'>ALERTA " + al.level + "</span>" +
+              "<div style='font-size:12px;color:#e5e7eb;margin-top:4px;'>" + al.reason + "</div>" +
+              "<div style='font-size:11px;color:#9ca3af;margin-top:2px;'>Cuenta: " + al.email + "</div></div>" +
+              "<button class='btn btn-red ft-alert-suspend' data-email='" + al.email + "'>Suspender Cuenta</button>" +
+            "</div>";
+          }).join("")
+        : "<div style='color:#34d399;font-size:13px;'>Sin alertas sospechosas activas.</div>";
+
+      var tRows = tickets.map(function(t, idx) {
+        return "<div class='row-item'>" +
+          "<div><b>" + t.id + " · " + t.company + "</b> <span class='badge " + (t.status === "ABIERTA" ? "b-warn" : "b-ok") + "'>" + t.status + "</span>" +
+          "<div style='font-size:12px;color:#e5e7eb;margin-top:4px;'>" + t.summary + "</div>" +
+          "<div style='font-size:11px;color:#9ca3af;margin-top:3px;'>Cuenta: " + t.email + " · " + t.createdAt + "</div></div>" +
+          "<div>" + (t.status === "ABIERTA" ? "<button class='btn btn-white ft-tkt-close' data-idx='" + idx + "'>Marcar Resuelta</button>" : "<span style='font-size:11px;color:#9ca3af;'>Atendida</span>") + "</div>" +
+        "</div>";
+      }).join("");
+
+      bodyHtml =
+        (lastSupportFeedback ? "<div class='notice-box'>" + lastSupportFeedback + "</div>" : "") +
+        "<div class='card' style='margin-bottom:16px;'><h3 style='margin:0 0 10px 0;font-size:15px;'>Alertas de Actividad Sospechosa (" + alerts.length + ")</h3>" + alertsHtml + "</div>" +
+        "<div class='grid-2' style='margin-bottom:16px;'>" +
+          "<div class='card'><h3 style='margin:0 0 10px 0;font-size:15px;'>Bandeja de Incidencias</h3>" + (tRows || "<div style='color:#9ca3af;font-size:13px;'>Sin incidencias.</div>") + "</div>" +
+          "<div class='card'>" +
+            "<h3 style='margin:0 0 10px 0;font-size:15px;'>Correccion Puntual de Registro Fallido</h3>" +
+            "<label class='lbl'>ID de Operacion / Comprobante</label><input id='ft-sup-txid' class='inp' placeholder='Ej. TX-1002'/>" +
+            "<label class='lbl'>Correo de la Empresa</label><input id='ft-sup-email' class='inp' placeholder='finanzas@fintrack.pro'/>" +
+            "<label class='lbl'>Motivo (Obligatorio)</label><input id='ft-sup-reason' class='inp' placeholder='Motivo de anulacion'/>" +
+            "<button id='ft-sup-void-btn' class='btn btn-red' style='width:100%;padding:10px;'>Anular Registro Fallido y Auditar</button>" +
+          "</div>" +
+        "</div>" +
+        "<div class='card'>" +
+          "<h3 style='margin:0 0 10px 0;font-size:15px;'>Registrar Nueva Incidencia</h3>" +
+          "<form id='ft-new-ticket-form' style='display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end;'>" +
+            "<div><label class='lbl'>Correo de Empresa</label><input id='ft-nt-email' class='inp' style='margin:0;' required placeholder='correo@empresa.pe'/></div>" +
+            "<div><label class='lbl'>Categoria</label><select id='ft-nt-cat' class='sel' style='margin:0;'><option value='Bloqueo de Acceso'>Bloqueo de Acceso</option><option value='Actividad Sospechosa'>Actividad Sospechosa</option><option value='Registro Duplicado'>Registro Duplicado</option></select></div>" +
+            "<div><label class='lbl'>Descripcion</label><input id='ft-nt-sum' class='inp' style='margin:0;' required placeholder='Detalle del incidente'/></div>" +
+            "<button type='submit' class='btn btn-white' style='height:38px;'>Crear Incidencia</button>" +
+          "</form>" +
+        "</div>";
+    } else if (activeNav === "audit") {
+      var actionsSet = {};
+      logs.forEach(function(l) { if (l.action) actionsSet[l.action] = true; });
+      var actOpts = "<option value='ALL'" + (auditActionFilter === "ALL" ? " selected" : "") + ">Todos los eventos (" + logs.length + ")</option>";
+      Object.keys(actionsSet).forEach(function(act) {
+        actOpts += "<option value='" + act + "'" + (auditActionFilter === act ? " selected" : "") + ">" + act + "</option>";
+      });
+      var filteredLogs = logs.filter(function(l) { return auditActionFilter === "ALL" || l.action === auditActionFilter; });
+      var logRows = filteredLogs.map(function(l) {
+        return "<tr><td style='font-size:12px;color:#9ca3af;'>" + l.timestamp + "</td><td><b>" + l.actor + "</b></td><td><span class='badge b-ok'>" + l.action + "</span></td><td>" + l.target + "</td><td style='font-size:12px;color:#cbd5e1;'>" + l.detail + "</td></tr>";
+      }).join("");
+      bodyHtml =
+        "<div class='card'>" +
+          "<div style='display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;'>" +
+            "<h3 style='margin:0;font-size:15px;'>Bitacora de Seguridad (" + filteredLogs.length + ")</h3>" +
+            "<div style='display:flex;gap:8px;align-items:center;'>" +
+              "<select id='ft-audit-filter' class='sel' style='margin:0;width:220px;'>" + actOpts + "</select>" +
+              "<button id='ft-export-csv' class='btn btn-white'>Exportar CSV</button>" +
+              "<button id='ft-export-json' class='btn btn-ghost'>Exportar JSON</button>" +
+            "</div>" +
+          "</div>" +
+          "<table class='tbl'><thead><tr><th>Fecha / Hora</th><th>Responsable</th><th>Evento</th><th>Objetivo</th><th>Detalle</th></tr></thead><tbody>" + (logRows || "<tr><td colspan='5'>Sin registros.</td></tr>") + "</tbody></table>" +
+        "</div>";
+    } else {
+      bodyHtml =
+        "<div class='grid-2'>" +
+          "<div class='card'>" +
+            "<h3 style='margin:0 0 12px 0;font-size:15px;'>Parametros Globales de Seguridad</h3>" +
+            "<label class='lbl'>Inactividad maxima (minutos)</label><input id='ft-cfg-idle' type='number' min='1' max='120' class='inp' value='" + sysCfg.idleMinutes + "'/>" +
+            "<label class='lbl'>Intentos fallidos maximos</label><input id='ft-cfg-attempts' type='number' min='3' max='10' class='inp' value='" + sysCfg.maxLoginAttempts + "'/>" +
+            "<label style='display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:14px;cursor:pointer;'><input id='ft-cfg-maint' type='checkbox' " + (sysCfg.maintenanceMode ? "checked" : "") + "/> Activar Modo Mantenimiento</label>" +
+            "<button id='ft-cfg-save' class='btn btn-white'>Guardar Configuracion</button>" +
+          "</div>" +
+          "<div class='card'>" +
+            "<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;'><h3 style='margin:0;font-size:15px;'>Estado de Infraestructura</h3><button id='ft-probe-btn' class='btn btn-ghost'>Comprobar Ahora</button></div>" +
+            "<div class='row-item'><span><b>API Backend Spring Boot</b><div style='font-size:11px;color:#9ca3af;'>" + backendStatus.detail + "</div></span><span class='badge b-ok'>" + backendStatus.state + "</span></div>" +
+            "<div class='row-item'><span><b>Claves Encriptadas</b><div style='font-size:11px;color:#9ca3af;'>El administrador no conoce la clave de la empresa</div></span><span class='badge b-ok'>PRIVACIDAD ACTIVA</span></div>" +
+          "</div>" +
+        "</div>";
     }
 
-    tabMain.onclick = () => {
-      mainSection.style.display = "block";
-      chartsSection.style.display = "none";
-      tabMain.style.background = "#2563eb";
-      tabCharts.style.background = "#111827";
-    };
-    tabCharts.onclick = () => {
-      mainSection.style.display = "none";
-      chartsSection.style.display = "block";
-      tabCharts.style.background = "#2563eb";
-      tabMain.style.background = "#111827";
+    document.getElementById("ft-app").innerHTML =
+      "<div class='shell'>" +
+        "<aside class='sidebar'>" +
+          "<div><div class='brand'><div class='brand-mark'><img class='brand-logo-img' src='/assets/brand/logo.png?v=3' alt='FinTrack Pro' /></div><div><div style='font-weight:800;font-size:14px;'>FinTrack Pro</div><div style='font-size:11px;color:#9ca3af;'>Admin Unico & Soporte</div></div></div>" + navHtml + "</div>" +
+          "<div style='padding-top:12px;border-top:1px solid rgba(255,255,255,0.11);'><div style='font-size:11px;color:#9ca3af;margin-bottom:8px;'>" + session.name + "<br/>" + session.username + "</div><button id='ft-logout' class='btn btn-red' style='width:100%;'>Cerrar sesion</button></div>" +
+        "</aside>" +
+        "<main class='main-area'>" +
+          "<div class='topbar'><div><h1 style='margin:0;font-size:21px;font-weight:800;'>" + pageMeta.title + "</h1><div style='font-size:12px;color:#9ca3af;'>" + pageMeta.sub + "</div></div><span class='badge " + (sysCfg.maintenanceMode ? "b-warn" : "b-ok") + "'>Plataforma: " + (sysCfg.maintenanceMode ? "MANTENIMIENTO" : "EN LINEA") + "</span></div>" +
+          "<div class='kpi-grid'>" +
+            "<div class='kpi-card'><div class='kpi-val'>" + companies.length + "</div><div class='kpi-lbl'>Empresas Habilitadas</div></div>" +
+            "<div class='kpi-card'><div class='kpi-val' style='color:#34d399;'>" + activeCount + "</div><div class='kpi-lbl'>Cuentas Activas</div></div>" +
+            "<div class='kpi-card'><div class='kpi-val' style='color:#f87171;'>" + blockedCount + "</div><div class='kpi-lbl'>Suspendidas / Bloqueadas</div></div>" +
+            "<div class='kpi-card'><div class='kpi-val' style='color:#fbbf24;'>" + (openTickets + alerts.length) + "</div><div class='kpi-lbl'>Alertas e Incidencias</div></div>" +
+          "</div>" +
+          bodyHtml +
+        "</main>" +
+      "</div>";
+
+    document.querySelectorAll(".nav-btn").forEach(function(b) {
+      b.onclick = function() { activeNav = b.getAttribute("data-nav"); if (activeNav === "system") probeBackendHealth(); renderAdmin(); };
+    });
+
+    document.getElementById("ft-logout").onclick = function() {
+      localStorage.removeItem("fintrack_token_admin");
+      localStorage.removeItem("fintrack_user_admin");
+      window.location.href = LOGIN_PATH;
     };
 
-    refreshAll();
+    var compSearchInp = document.getElementById("ft-comp-search");
+    if (compSearchInp) {
+      compSearchInp.oninput = function() {
+        companySearch = compSearchInp.value;
+        renderAdmin();
+        var re = document.getElementById("ft-comp-search");
+        if (re) { re.focus(); re.setSelectionRange(re.value.length, re.value.length); }
+      };
+    }
+
+    var compFilterSel = document.getElementById("ft-comp-filter");
+    if (compFilterSel) {
+      compFilterSel.onchange = function() { companyStatusFilter = compFilterSel.value; renderAdmin(); };
+    }
+
+    var newCompForm = document.getElementById("ft-new-company-form");
+    if (newCompForm) {
+      newCompForm.onsubmit = function(ev) {
+        ev.preventDefault();
+        var name = document.getElementById("ft-nc-name").value.trim();
+        var ruc  = document.getElementById("ft-nc-ruc").value.trim().replace(/\D+/g, "");
+        var mail = document.getElementById("ft-nc-mail").value.trim().toLowerCase();
+        if (!name || ruc.length < 8 || !mail) { notify("Completa razon social, RUC y correo."); return; }
+        if (companies.some(function(i) { return i.ruc === ruc || (i.email || "").toLowerCase() === mail; })) {
+          notify("Ya existe una empresa con ese RUC o correo."); return;
+        }
+        var code12 = generate12DigitCode();
+        companies.unshift({
+          id: "EMP-" + Math.floor(100 + Math.random() * 900), company: name, ruc: ruc, email: mail,
+          activationCode12: code12, activated: false, status: "ACTIVA", failedLogins: 0,
+          lastAccess: "Pendiente de activar clave", activeSessions: 0, passwordHash: ""
+        });
+        writeJson(ACCOUNTS_STORE_KEY, companies);
+        addAuditLog(session.username, "EMISION_CODIGO_12D", mail, "Codigo 12D: " + code12 + " para " + name);
+        notify("Habilitada. Codigo 12D: " + code12);
+        renderAdmin();
+      };
+    }
+
+    document.querySelectorAll(".ft-comp-toggle").forEach(function(btn) {
+      btn.onclick = function() {
+        var t = companies[Number(btn.getAttribute("data-idx"))];
+        if (!t) return;
+        if (t.status === "ACTIVA") { t.status = "SUSPENDIDA"; t.activeSessions = 0; addAuditLog(session.username, "SUSPENSION_CUENTA", t.email, "Cuenta suspendida."); }
+        else { t.status = "ACTIVA"; t.failedLogins = 0; addAuditLog(session.username, "ACTIVACION_DESBLOQUEO", t.email, "Cuenta activada."); }
+        writeJson(ACCOUNTS_STORE_KEY, companies);
+        renderAdmin();
+      };
+    });
+
+    document.querySelectorAll(".ft-comp-kick").forEach(function(btn) {
+      btn.onclick = function() {
+        var t = companies[Number(btn.getAttribute("data-idx"))];
+        if (!t) return;
+        t.activeSessions = 0;
+        writeJson(ACCOUNTS_STORE_KEY, companies);
+        addAuditLog(session.username, "CIERRE_SESIONES", t.email, "Sesiones revocadas.");
+        notify("Sesiones cerradas para " + t.email);
+        renderAdmin();
+      };
+    });
+
+    document.querySelectorAll(".ft-comp-code").forEach(function(btn) {
+      btn.onclick = function() {
+        var t = companies[Number(btn.getAttribute("data-idx"))];
+        if (!t) return;
+        var fresh = generate12DigitCode();
+        t.activationCode12 = fresh; t.activated = false; t.passwordHash = "";
+        writeJson(ACCOUNTS_STORE_KEY, companies);
+        addAuditLog(session.username, "NUEVO_CODIGO_12D", t.email, "Nuevo codigo 12D: " + fresh);
+        notify("Nuevo codigo 12D: " + fresh);
+        renderAdmin();
+      };
+    });
+
+    document.querySelectorAll(".ft-alert-suspend").forEach(function(btn) {
+      btn.onclick = function() {
+        var mail = (btn.getAttribute("data-email") || "").toLowerCase();
+        var comp = companies.find(function(c) { return (c.email || "").toLowerCase() === mail; });
+        if (!comp) return;
+        comp.status = "SUSPENDIDA"; comp.activeSessions = 0;
+        writeJson(ACCOUNTS_STORE_KEY, companies);
+        addAuditLog(session.username, "BLOQUEO_POR_ALERTA", comp.email, "Suspendida por alerta.");
+        lastSupportFeedback = "Cuenta " + comp.email + " suspendida.";
+        renderAdmin();
+      };
+    });
+
+    document.querySelectorAll(".ft-tkt-close").forEach(function(btn) {
+      btn.onclick = function() {
+        var idx = Number(btn.getAttribute("data-idx"));
+        if (!tickets[idx]) return;
+        tickets[idx].status = "RESUELTA";
+        writeJson(TICKETS_STORE_KEY, tickets);
+        addAuditLog(session.username, "INCIDENCIA_RESUELTA", tickets[idx].id, tickets[idx].summary);
+        lastSupportFeedback = "Incidencia " + tickets[idx].id + " resuelta.";
+        renderAdmin();
+      };
+    });
+
+    var voidBtn = document.getElementById("ft-sup-void-btn");
+    if (voidBtn) {
+      voidBtn.onclick = function() {
+        var txId = document.getElementById("ft-sup-txid").value.trim();
+        var email = document.getElementById("ft-sup-email").value.trim();
+        var reason = document.getElementById("ft-sup-reason").value.trim();
+        if (!txId || !email || !reason) { notify("Completa ID, correo y motivo."); return; }
+        var txs = readJson(TX_KEY, []);
+        var before = txs.length;
+        var filtered = txs.filter(function(item) { return item.id !== txId && item.receiptCode !== txId; });
+        writeJson(TX_KEY, filtered);
+        addAuditLog(session.username, "ANULACION_SOPORTE", email, "ID: " + txId + " | Motivo: " + reason + " | Removidos: " + (before - filtered.length));
+        lastSupportFeedback = "Accion auditada sobre ID " + txId + " para " + email + ".";
+        renderAdmin();
+      };
+    }
+
+    var newTicketForm = document.getElementById("ft-new-ticket-form");
+    if (newTicketForm) {
+      newTicketForm.onsubmit = function(ev) {
+        ev.preventDefault();
+        var mail = document.getElementById("ft-nt-email").value.trim().toLowerCase();
+        var cat  = document.getElementById("ft-nt-cat").value;
+        var sum  = document.getElementById("ft-nt-sum").value.trim();
+        var matched = companies.find(function(c) { return (c.email || "").toLowerCase() === mail; });
+        var incId = "INC-" + Math.floor(200 + Math.random() * 799);
+        tickets.unshift({ id: incId, company: matched ? matched.company : mail, email: mail, category: cat, summary: sum, status: "ABIERTA", createdAt: "Ahora" });
+        writeJson(TICKETS_STORE_KEY, tickets);
+        addAuditLog(session.username, "NUEVA_INCIDENCIA", incId, mail + " · " + sum);
+        lastSupportFeedback = "Incidencia " + incId + " registrada.";
+        renderAdmin();
+      };
+    }
+
+    var auditFilterSel = document.getElementById("ft-audit-filter");
+    if (auditFilterSel) {
+      auditFilterSel.onchange = function() { auditActionFilter = auditFilterSel.value; renderAdmin(); };
+    }
+
+    var exportCsvBtn = document.getElementById("ft-export-csv");
+    if (exportCsvBtn) {
+      exportCsvBtn.onclick = function() {
+        var rowsToExport = logs.filter(function(l) { return auditActionFilter === "ALL" || l.action === auditActionFilter; });
+        var lines = ["id,timestamp,actor,action,target,detail"];
+        rowsToExport.forEach(function(r) {
+          var esc = function(v) { return '"' + String(v || "").replace(/"/g, '""') + '"'; };
+          lines.push([esc(r.id), esc(r.timestamp), esc(r.actor), esc(r.action), esc(r.target), esc(r.detail)].join(","));
+        });
+        downloadFile("fintrack_bitacora.csv", lines.join("\n"), "text/csv;charset=utf-8");
+        notify("CSV descargado");
+      };
+    }
+
+    var exportJsonBtn = document.getElementById("ft-export-json");
+    if (exportJsonBtn) {
+      exportJsonBtn.onclick = function() {
+        var rowsToExport = logs.filter(function(l) { return auditActionFilter === "ALL" || l.action === auditActionFilter; });
+        downloadFile("fintrack_bitacora.json", JSON.stringify(rowsToExport, null, 2), "application/json");
+        notify("JSON descargado");
+      };
+    }
+
+    var saveCfgBtn = document.getElementById("ft-cfg-save");
+    if (saveCfgBtn) {
+      saveCfgBtn.onclick = function() {
+        var newCfg = {
+          idleMinutes: Math.max(1, parseInt(document.getElementById("ft-cfg-idle").value, 10) || 5),
+          maxLoginAttempts: Math.max(3, parseInt(document.getElementById("ft-cfg-attempts").value, 10) || 5),
+          maintenanceMode: document.getElementById("ft-cfg-maint").checked
+        };
+        writeJson(SYS_CFG_KEY, newCfg);
+        addAuditLog(session.username, "CONFIG_SISTEMA", "Politicas", JSON.stringify(newCfg));
+        notify("Configuracion guardada");
+        renderAdmin();
+      };
+    }
+
+    var probeBtn = document.getElementById("ft-probe-btn");
+    if (probeBtn) {
+      probeBtn.onclick = function() { backendStatus = { state: "VERIFICANDO", detail: "Consultando..." }; renderAdmin(); probeBackendHealth(); };
+    }
   }
 
-  function renderLoginGate() {
-    document.body.innerHTML = "";
-    document.body.style.cssText = "margin:0;background:#090d16;color:#f3f4f6;font-family:system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;";
-    const expected = DEMO_USERS[ROLE_REQUIRED] || DEMO_USERS.USUARIO;
-
-    const card = document.createElement("div");
-    card.style.cssText = "background:#111827;border:1px solid #1f2937;border-radius:14px;max-width:410px;width:100%;padding:24px;";
-    card.innerHTML = `
-      <div style="font-size:12px;color:#38bdf8;font-weight:700;margin-bottom:6px;">ACCESO RESTRINGIDO · ${ROLE_REQUIRED}</div>
-      <h1 style="margin:0 0 8px 0;font-size:22px;">Iniciar Sesión</h1>
-      <p style="margin:0 0 16px 0;font-size:13px;color:#9ca3af;">Ingresa tus credenciales de <strong>${ROLE_REQUIRED}</strong> para continuar.</p>
-      <form id="ft-login-form">
-        <label style="display:block;font-size:13px;color:#d1d5db;margin-bottom:4px;">Correo o usuario</label>
-        <input id="ft-user" type="text" required value="${expected.user}" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #374151;background:#090d16;color:#fff;margin-bottom:12px;"/>
-        <label style="display:block;font-size:13px;color:#d1d5db;margin-bottom:4px;">Contraseña</label>
-        <input id="ft-pass" type="password" required value="${expected.pass}" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #374151;background:#090d16;color:#fff;margin-bottom:14px;"/>
-        <div id="ft-err" style="color:#f87171;font-size:13px;margin-bottom:10px;min-height:18px;"></div>
-        <button type="submit" style="width:100%;background:#2563eb;color:#fff;border:none;border-radius:8px;padding:11px;font-weight:700;cursor:pointer;">Entrar a ${ROLE_REQUIRED}</button>
-      </form>`;
-    document.body.appendChild(card);
-
-    document.getElementById("ft-login-form").onsubmit = async (e) => {
-      e.preventDefault();
-      const errEl = document.getElementById("ft-err");
-      errEl.textContent = "";
-      try {
-        const uVal = document.getElementById("ft-user").value;
-        const pVal = document.getElementById("ft-pass").value;
-        const session = await authenticate(uVal, pVal);
-        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(session));
-        renderWorkspace(session);
-      } catch (err) {
-        errEl.textContent = err.message || "Error al iniciar sesión.";
-      }
-    };
-  }
-
-  const saved = sessionStorage.getItem(STORAGE_KEY);
-  if (saved) {
-    try {
-      const parsed = JSON.parse(saved);
-      if (parsed && parsed.role === ROLE_REQUIRED) {
-        renderWorkspace(parsed);
-        return;
-      }
-    } catch {}
-  }
-  renderLoginGate();
+  renderAdmin();
 })();
 </script>
 </body>

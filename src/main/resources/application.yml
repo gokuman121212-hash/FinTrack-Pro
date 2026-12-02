@@ -21,6 +21,15 @@ llm:
   url: ${LLM_URL:http://localhost:11434/v1/chat/completions}
   api-key: ${LLM_API_KEY:local-dev-key}
   model: ${LLM_MODEL:qwen2.5-coder:7b}
+
+fintrack:
+  jwt:
+    secret: ${JWT_SECRET:FinTrackProClaveSecretaSuperSeguraDeAlMenos32Caracteres2026!}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  ai:
+    endpoint: ${FINTRACK_AI_ENDPOINT:http://localhost:11434/v1/chat/completions}
+    api-key: ${FINTRACK_AI_API_KEY:local-dev-key}
+    model: ${FINTRACK_AI_MODEL:qwen2.5-coder:7b}
 ---
 spring:
   config:
@@ -31,6 +40,15 @@ spring:
     driver-class-name: org.h2.Driver
     username: sa
     password:
+
+fintrack:
+  jwt:
+    secret: ${JWT_SECRET:FinTrackProClaveSecretaSuperSeguraDeAlMenos32Caracteres2026!}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  ai:
+    endpoint: ${FINTRACK_AI_ENDPOINT:http://localhost:11434/v1/chat/completions}
+    api-key: ${FINTRACK_AI_API_KEY:local-dev-key}
+    model: ${FINTRACK_AI_MODEL:qwen2.5-coder:7b}
 ---
 spring:
   config:

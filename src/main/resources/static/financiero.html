@@ -3,433 +3,229 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FinTrack Pro - FINANCIERO</title>
+  <link rel="icon" type="image/png" href="/assets/brand/logo.png?v=3" />
+  <title>FinTrack Pro - Portal Financiero Empresarial</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse 65% 38% at 52% 16%, rgba(255, 255, 255, 0.08), transparent 70%),
+        radial-gradient(circle at 84% 12%, rgba(16, 185, 129, 0.06), transparent 45%),
+        #050608;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .shell { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+    @media (max-width: 920px) { .shell { grid-template-columns: 1fr; } }
+    .sidebar {
+      background: rgba(9, 11, 16, 0.95);
+      border-right: 1px solid rgba(255, 255, 255, 0.11);
+      padding: 20px 14px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 11px;
+      padding: 6px 10px 18px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.11); margin-bottom: 14px;
+    }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 999px;
+      background: #ffffff; color: #050608;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 13px; overflow: hidden; padding: 0;
+    }
+    .brand-logo-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .nav-btn {
+      width: 100%; text-align: left; background: transparent; color: #9ca3af;
+      border: 1px solid transparent; border-radius: 999px; padding: 10px 14px;
+      margin-bottom: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.05); color: #ffffff; }
+    .nav-btn.active { background: rgba(255,255,255,0.11); color: #ffffff; border-color: rgba(255,255,255,0.25); }
+    .main-area { padding: 22px 26px; max-width: 1340px; width: 100%; margin: 0 auto; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.11); margin-bottom: 20px;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 20px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 980px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(11,13,19,0.95) 38%, rgba(6,7,11,0.99) 100%);
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 20px; padding: 18px;
+    }
+    .kpi-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.055) 0%, rgba(12,14,21,0.95) 45%, rgba(6,7,11,0.99) 100%);
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 18px; padding: 16px 18px; text-align: center;
+    }
+    .kpi-val { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+    .kpi-lbl { font-size: 11px; letter-spacing: 0.06em; color: #9ca3af; font-weight: 700; text-transform: uppercase; }
+    .inp, .sel {
+      width: 100%; padding: 10px 13px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(6,7,11,0.94);
+      color: #f8fafc; font-size: 13px; margin-bottom: 11px;
+    }
+    .lbl { display: block; font-size: 12px; color: #9ca3af; margin-bottom: 5px; }
+    .btn {
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 999px;
+      padding: 8px 15px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-white { background: #ffffff; color: #050608; border-color: #ffffff; }
+    .btn-red { background: rgba(239,68,68,0.18); color: #fca5a5; border-color: rgba(248,113,113,0.4); }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .b-ok { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(52,211,153,0.35); }
+    .b-err { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(248,113,113,0.35); }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .tbl th, .tbl td { padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); text-align: left; }
+    .tbl th { color: #9ca3af; font-size: 12px; }
+    .bar-track { width: 100%; height: 10px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; border-radius: 999px; background: #38bdf8; }
+  </style>
 </head>
-<body data-role="FINANCIERO">
+<body>
+<script>
+window.addEventListener("error", function(e) {
+  var box = document.getElementById("ft-app") || document.getElementById("emp-app") || document.body;
+  if (box) {
+    box.innerHTML = "<div style='padding:24px;color:#fca5a5;font-family:monospace;background:#14080a;border:1px solid #ef4444;margin:20px;border-radius:12px;'><b>Error en la pagina:</b><br/>" + (e.message || e) + " (linea " + (e.lineno || "?") + ")</div>";
+  }
+});
+</script>
+<div id="emp-app">Cargando Portal Empresarial...</div>
 <script>
 (function() {
-  const ROLE_REQUIRED = document.body.dataset.role || "USUARIO";
-  const STORAGE_KEY = "fintrack_session_" + ROLE_REQUIRED;
-  const TX_KEY = "fintrack_tx_pg_mirror_v1";
+  var LOGIN_PATH = "/financiero/login";
+  var TX_KEY = "fintrack_tx_pg_mirror_v1";
 
-  const DEMO_USERS = {
-    ADMINISTRADOR: { user: "admin@fintrack.pe", pass: "Admin123*", role: "ADMINISTRADOR", name: "Admin General" },
-    FINANCIERO:    { user: "finanzas@fintrack.pe", pass: "Finan123*", role: "FINANCIERO", name: "Analista Financiero" },
-    USUARIO:       { user: "usuario@fintrack.pe", pass: "User123*", role: "USUARIO", name: "Usuario Operativo" }
-  };
-
-  function getTransactions() {
-    try { return JSON.parse(localStorage.getItem(TX_KEY) || "[]"); } catch { return []; }
+  function readJson(k, defVal) {
+    try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : defVal; } catch (e) { return defVal; }
   }
-  function saveTransactions(list) {
-    localStorage.setItem(TX_KEY, JSON.stringify(list));
-  }
+  function writeJson(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
 
-  async function authenticate(username, password) {
-    try {
-      const res = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password, expectedRole: ROLE_REQUIRED })
-      });
-      if (res.ok) {
-        const data = await res.json();
-        const role = (data.role || ROLE_REQUIRED).toUpperCase();
-        if (role !== ROLE_REQUIRED) {
-          throw new Error("Este acceso corresponde al rol " + role + ", no a " + ROLE_REQUIRED + ".");
-        }
-        return { username, role, name: data.name || username, token: data.token || "pg-jwt", source: "PostgreSQL API" };
-      }
-    } catch (e) {
-      if (e && e.message && e.message.includes("corresponde al rol")) throw e;
-    }
-
-    const expected = DEMO_USERS[ROLE_REQUIRED];
-    if (expected && username.trim().toLowerCase() === expected.user && password === expected.pass) {
-      return { username: expected.user, role: ROLE_REQUIRED, name: expected.name, token: "local-demo", source: "Modo Demo Estático" };
-    }
-    throw new Error("Credenciales inválidas para " + ROLE_REQUIRED + ".");
-  }
-
-  function renderReceiptModal(tx) {
-    const existing = document.getElementById("ft-receipt-modal");
-    if (existing) existing.remove();
-    const modal = document.createElement("div");
-    modal.id = "ft-receipt-modal";
-    modal.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.75);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;";
-    modal.innerHTML = `
-      <div style="background:#111827;color:#f9fafb;border:1px solid #374151;border-radius:12px;max-width:440px;width:100%;padding:22px;font-family:system-ui,sans-serif;">
-        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #374151;padding-bottom:10px;margin-bottom:14px;">
-          <strong>RECIBO DE OPERACIÓN · FINTRACK PRO</strong>
-          <button id="ft-close-rec" style="background:#374151;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">Cerrar</button>
-        </div>
-        <p style="margin:6px 0;"><strong>N° Recibo:</strong> ${tx.receiptCode}</p>
-        <p style="margin:6px 0;"><strong>Fecha / Hora:</strong> ${new Date(tx.createdAt).toLocaleString()}</p>
-        <p style="margin:6px 0;"><strong>Rol / Operador:</strong> ${tx.role} (${tx.operator})</p>
-        <p style="margin:6px 0;"><strong>Monto:</strong> S/ ${Number(tx.amount).toFixed(2)}</p>
-        <p style="margin:6px 0;"><strong>Motivo:</strong> ${tx.reason}</p>
-        <div style="margin-top:16px;display:flex;gap:10px;">
-          <button id="ft-print-rec" style="flex:1;background:#2563eb;color:#fff;border:none;border-radius:8px;padding:10px;font-weight:600;cursor:pointer;">Imprimir / Guardar PDF</button>
-        </div>
-      </div>`;
-    document.body.appendChild(modal);
-    document.getElementById("ft-close-rec").onclick = () => modal.remove();
-    document.getElementById("ft-print-rec").onclick = () => window.print();
-  }
-
-  function buildBarChartSVG(title, buckets) {
-    const maxVal = Math.max(1, ...buckets.map(b => b.value));
-    const bars = buckets.map((b, idx) => {
-      const h = Math.round((b.value / maxVal) * 110);
-      const x = 36 + idx * 68;
-      const y = 135 - h;
-      return `
-        <rect x="${x}" y="${y}" width="38" height="${h}" rx="5" fill="#38bdf8"></rect>
-        <text x="${x + 19}" y="152" fill="#cbd5e1" font-size="11" text-anchor="middle">${b.label}</text>
-        <text x="${x + 19}" y="${Math.max(12, y - 5)}" fill="#f8fafc" font-size="10" text-anchor="middle">${b.value.toFixed(0)}</text>`;
-    }).join("");
-    return `
-      <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px;">
-        <div style="font-weight:700;color:#f8fafc;margin-bottom:8px;">${title}</div>
-        <svg viewBox="0 0 320 165" style="width:100%;height:auto;display:block;">
-          <line x1="24" y1="135" x2="308" y2="135" stroke="#475569" stroke-width="1.5"/>
-          ${bars}
-        </svg>
-      </div>`;
-  }
-
-  function computeThreeCharts(txList) {
-    const now = new Date();
-    const dayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-    const weekStart = dayStart - 6 * 86400000;
-    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
-
-    const dayTotal = txList.filter(t => t.createdAt >= dayStart).reduce((s, t) => s + Number(t.amount), 0);
-    const weekTotal = txList.filter(t => t.createdAt >= weekStart).reduce((s, t) => s + Number(t.amount), 0);
-    const monthTotal = txList.filter(t => t.createdAt >= monthStart).reduce((s, t) => s + Number(t.amount), 0);
-
-    const dayBuckets = [
-      { label: "00-08h", value: 0 },
-      { label: "08-16h", value: 0 },
-      { label: "16-24h", value: 0 }
-    ];
-    txList.filter(t => t.createdAt >= dayStart).forEach(t => {
-      const hr = new Date(t.createdAt).getHours();
-      if (hr < 8) dayBuckets[0].value += Number(t.amount);
-      else if (hr < 16) dayBuckets[1].value += Number(t.amount);
-      else dayBuckets[2].value += Number(t.amount);
-    });
-
-    const weekBuckets = [];
-    for (let i = 6; i >= 0; i--) {
-      const s = dayStart - i * 86400000;
-      const e = s + 86400000;
-      const d = new Date(s);
-      const sum = txList.filter(t => t.createdAt >= s && t.createdAt < e).reduce((a, b) => a + Number(b.amount), 0);
-      weekBuckets.push({ label: `${d.getDate()}/${d.getMonth() + 1}`, value: sum });
-    }
-
-    const monthBuckets = [
-      { label: "Sem 1", value: 0 },
-      { label: "Sem 2", value: 0 },
-      { label: "Sem 3", value: 0 },
-      { label: "Sem 4+", value: 0 }
-    ];
-    txList.filter(t => t.createdAt >= monthStart).forEach(t => {
-      const day = new Date(t.createdAt).getDate();
-      const idx = Math.min(3, Math.floor((day - 1) / 7));
-      monthBuckets[idx].value += Number(t.amount);
-    });
-
+  function getCompanySession() {
+    var token = localStorage.getItem("fintrack_token_empresa") ||
+                localStorage.getItem("fintrack_token_EMPRESA") ||
+                localStorage.getItem("fintrack_token_financiero") ||
+                localStorage.getItem("fintrack_token");
+    var rawUser = localStorage.getItem("fintrack_user_empresa") ||
+                  localStorage.getItem("fintrack_user_EMPRESA") ||
+                  localStorage.getItem("fintrack_user_financiero") ||
+                  localStorage.getItem("fintrack_user");
+    var user = null;
+    if (rawUser) { try { user = JSON.parse(rawUser); } catch (e) {} }
+    if (!token && !user) return null;
+    user = user || {};
+    if (String(user.role || "").toUpperCase() === "ADMIN") return null;
     return {
-      dayTotal, weekTotal, monthTotal,
-      svgDay: buildBarChartSVG("Gráfico Diario (Hoy — S/)", dayBuckets),
-      svgWeek: buildBarChartSVG("Gráfico Semanal (7 días — S/)", weekBuckets),
-      svgMonth: buildBarChartSVG("Gráfico Mensual (Mes actual — S/)", monthBuckets)
+      email: user.email || user.username || "empresa@fintrack.pro",
+      company: user.nombre || user.name || "Empresa Autorizada"
     };
   }
 
-  function renderWorkspace(session) {
-    document.body.innerHTML = "";
-    document.body.style.cssText = "margin:0;background:#090d16;color:#f3f4f6;font-family:system-ui,-apple-system,sans-serif;min-height:100vh;";
+  var session = getCompanySession();
+  if (!session) {
+    window.location.replace(LOGIN_PATH);
+    return;
+  }
 
-    const app = document.createElement("div");
-    app.style.cssText = "max-width:1120px;margin:0 auto;padding:24px;";
-
-    const topBar = document.createElement("div");
-    topBar.style.cssText = "display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:#111827;border:1px solid #1f2937;padding:14px 18px;border-radius:12px;margin-bottom:20px;";
-    topBar.innerHTML = `
-      <div>
-        <div style="font-size:12px;color:#38bdf8;font-weight:700;">FINTRACK PRO · ROL ${session.role}</div>
-        <div style="font-size:14px;color:#d1d5db;">${session.name} (${session.username}) · <span style="color:#34d399;">${session.source}</span></div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <a href="financiero.html" style="color:#e5e7eb;text-decoration:none;padding:6px 10px;border-radius:8px;background:#1f2937;font-size:13px;">Financiero</a>
-        <a href="usuario.html" style="color:#e5e7eb;text-decoration:none;padding:6px 10px;border-radius:8px;background:#1f2937;font-size:13px;">Usuario</a>
-        <a href="administrador.html" style="color:#e5e7eb;text-decoration:none;padding:6px 10px;border-radius:8px;background:#1f2937;font-size:13px;">Administrador</a>
-        <button id="ft-logout" style="background:#dc2626;color:#fff;border:none;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;">Cerrar sesión</button>
-      </div>`;
-    app.appendChild(topBar);
-
-    const tabs = document.createElement("div");
-    tabs.style.cssText = "display:flex;gap:10px;margin-bottom:18px;";
-    const tabMain = document.createElement("button");
-    const tabCharts = document.createElement("button");
-    tabMain.textContent = ROLE_REQUIRED === "FINANCIERO" ? "Carga Rápida y Pagos" : ROLE_REQUIRED === "ADMINISTRADOR" ? "Panel Administrador" : "Registro de Usuario";
-    tabCharts.textContent = "Gráficos (Día / Semana / Mes)";
-    [tabMain, tabCharts].forEach((b, i) => {
-      b.style.cssText = i === 0
-        ? "background:#2563eb;color:#fff;border:none;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;"
-        : "background:#111827;color:#cbd5e1;border:1px solid #374151;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer;";
-    });
-    tabs.append(tabMain, tabCharts);
-    app.appendChild(tabs);
-
-    const mainSection = document.createElement("div");
-    const chartsSection = document.createElement("div");
-    chartsSection.style.display = "none";
-    app.append(mainSection, chartsSection);
-    document.body.appendChild(app);
-
-    document.getElementById("ft-logout").onclick = () => {
-      sessionStorage.removeItem(STORAGE_KEY);
-      location.reload();
-    };
-
-    function refreshAll() {
-      const allTx = getTransactions().sort((a, b) => b.createdAt - a.createdAt);
-      const roleTx = ROLE_REQUIRED === "ADMINISTRADOR" ? allTx : allTx.filter(t => t.role === ROLE_REQUIRED);
-
-      if (ROLE_REQUIRED === "FINANCIERO") {
-        mainSection.innerHTML = `
-          <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:18px;">
-            <form id="ft-fin-form" style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;">
-              <h2 style="margin:0 0 12px 0;font-size:18px;">Registro Rápido de Pagos</h2>
-              <label style="display:block;font-size:13px;color:#9ca3af;margin-bottom:4px;">Monto (S/)</label>
-              <input id="ft-amount" type="number" step="0.01" min="0.01" required placeholder="Ej. 250.00" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #374151;background:#090d16;color:#fff;margin-bottom:12px;"/>
-              <label style="display:block;font-size:13px;color:#9ca3af;margin-bottom:4px;">Motivo del pago</label>
-              <input id="ft-reason" type="text" required placeholder="Ej. Proveedor logística / servicio" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #374151;background:#090d16;color:#fff;margin-bottom:14px;"/>
-              <button type="submit" style="width:100%;background:#10b981;color:#06281e;border:none;border-radius:8px;padding:11px;font-weight:800;cursor:pointer;">Agregar Pago y Generar Recibo</button>
-            </form>
-            <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;">
-              <h2 style="margin:0 0 12px 0;font-size:18px;">Lista Ordenada de Pagos (${roleTx.length})</h2>
-              <div id="ft-tx-list" style="display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto;"></div>
-            </div>
-          </div>`;
-
-        const listEl = document.getElementById("ft-tx-list");
-        if (!roleTx.length) {
-          listEl.innerHTML = `<div style="color:#9ca3af;font-size:14px;">Sin pagos registrados todavía.</div>`;
-        } else {
-          roleTx.forEach((tx, idx) => {
-            const row = document.createElement("div");
-            row.style.cssText = "display:flex;justify-content:space-between;align-items:center;background:#090d16;border:1px solid #1f2937;border-radius:8px;padding:10px 12px;";
-            row.innerHTML = `
-              <div>
-                <div style="font-weight:700;">#${idx + 1} · S/ ${Number(tx.amount).toFixed(2)} — ${tx.reason}</div>
-                <div style="font-size:12px;color:#9ca3af;">Recibo ${tx.receiptCode} · ${new Date(tx.createdAt).toLocaleString()}</div>
-              </div>
-              <button style="background:#2563eb;color:#fff;border:none;border-radius:6px;padding:6px 10px;cursor:pointer;font-size:12px;font-weight:600;">Ver Recibo</button>`;
-            row.querySelector("button").onclick = () => renderReceiptModal(tx);
-            listEl.appendChild(row);
-          });
-        }
-
-        document.getElementById("ft-fin-form").onsubmit = async (ev) => {
-          ev.preventDefault();
-          const amount = parseFloat(document.getElementById("ft-amount").value);
-          const reason = document.getElementById("ft-reason").value.trim();
-          if (!amount || amount <= 0 || !reason) return;
-
-          const tx = {
-            id: "TX-" + Date.now(),
-            receiptCode: "REC-" + Math.floor(100000 + Math.random() * 900000),
-            amount, reason, role: session.role, operator: session.username, createdAt: Date.now()
-          };
-
-          try {
-            await fetch("/api/transacciones", {
-              method: "POST",
-              headers: { "Content-Type": "application/json", ...(session.token ? { Authorization: "Bearer " + session.token } : {}) },
-              body: JSON.stringify(tx)
-            });
-          } catch {}
-
-          const updated = getTransactions();
-          updated.push(tx);
-          saveTransactions(updated);
-          ev.target.reset();
-          document.getElementById("ft-amount").focus();
-          refreshAll();
-          renderReceiptModal(tx);
-        };
-      } else if (ROLE_REQUIRED === "ADMINISTRADOR") {
-        const totalGeneral = allTx.reduce((s, t) => s + Number(t.amount), 0);
-        mainSection.innerHTML = `
-          <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;">
-            <h2 style="margin:0 0 10px 0;">Control Global de Administrador</h2>
-            <p style="color:#9ca3af;margin:0 0 14px 0;">Total acumulado registrado: <strong style="color:#34d399;">S/ ${totalGeneral.toFixed(2)}</strong> · Operaciones: <strong>${allTx.length}</strong></p>
-            <div id="ft-admin-rows" style="display:flex;flex-direction:column;gap:8px;"></div>
-          </div>`;
-        const box = document.getElementById("ft-admin-rows");
-        if (!allTx.length) {
-          box.innerHTML = `<div style="color:#9ca3af;">No hay registros todavía.</div>`;
-        } else {
-          allTx.forEach(tx => {
-            const d = document.createElement("div");
-            d.style.cssText = "display:flex;justify-content:space-between;align-items:center;background:#090d16;border:1px solid #1f2937;border-radius:8px;padding:10px 12px;";
-            d.innerHTML = `<div><strong>[${tx.role}]</strong> S/ ${Number(tx.amount).toFixed(2)} — ${tx.reason} <span style="color:#9ca3af;font-size:12px;">(${new Date(tx.createdAt).toLocaleString()})</span></div>
-              <button style="background:#2563eb;color:#fff;border:none;border-radius:6px;padding:6px 10px;cursor:pointer;font-size:12px;">Recibo</button>`;
-            d.querySelector("button").onclick = () => renderReceiptModal(tx);
-            box.appendChild(d);
-          });
-        }
-      } else {
-        mainSection.innerHTML = `
-          <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:18px;">
-            <form id="ft-usr-form" style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;">
-              <h2 style="margin:0 0 12px 0;">Registro Operativo de Usuario</h2>
-              <label style="display:block;font-size:13px;color:#9ca3af;margin-bottom:4px;">Monto (S/)</label>
-              <input id="ft-u-amount" type="number" step="0.01" min="0.01" required placeholder="Ej. 45.00" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #374151;background:#090d16;color:#fff;margin-bottom:12px;"/>
-              <label style="display:block;font-size:13px;color:#9ca3af;margin-bottom:4px;">Motivo</label>
-              <input id="ft-u-reason" type="text" required placeholder="Ej. Movilidad / material de área" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #374151;background:#090d16;color:#fff;margin-bottom:14px;"/>
-              <button type="submit" style="width:100%;background:#2563eb;color:#fff;border:none;border-radius:8px;padding:11px;font-weight:700;cursor:pointer;">Registrar y Ver Recibo</button>
-            </form>
-            <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;">
-              <h2 style="margin:0 0 12px 0;">Mis Registros (${roleTx.length})</h2>
-              <div id="ft-u-list" style="display:flex;flex-direction:column;gap:8px;"></div>
-            </div>
-          </div>`;
-
-        const uList = document.getElementById("ft-u-list");
-        if (!roleTx.length) {
-          uList.innerHTML = `<div style="color:#9ca3af;">Aún no registraste movimientos.</div>`;
-        } else {
-          roleTx.forEach(tx => {
-            const row = document.createElement("div");
-            row.style.cssText = "display:flex;justify-content:space-between;align-items:center;background:#090d16;border:1px solid #1f2937;border-radius:8px;padding:10px 12px;";
-            row.innerHTML = `<div><strong>S/ ${Number(tx.amount).toFixed(2)}</strong> — ${tx.reason} <div style="font-size:12px;color:#9ca3af;">${tx.receiptCode}</div></div>
-              <button style="background:#2563eb;color:#fff;border:none;border-radius:6px;padding:6px 10px;cursor:pointer;font-size:12px;">Recibo</button>`;
-            row.querySelector("button").onclick = () => renderReceiptModal(tx);
-            uList.appendChild(row);
-          });
-        }
-
-        document.getElementById("ft-usr-form").onsubmit = async (ev) => {
-          ev.preventDefault();
-          const amount = parseFloat(document.getElementById("ft-u-amount").value);
-          const reason = document.getElementById("ft-u-reason").value.trim();
-          if (!amount || amount <= 0 || !reason) return;
-          const tx = {
-            id: "TX-" + Date.now(),
-            receiptCode: "REC-" + Math.floor(100000 + Math.random() * 900000),
-            amount, reason, role: session.role, operator: session.username, createdAt: Date.now()
-          };
-          try {
-            await fetch("/api/transacciones", {
-              method: "POST",
-              headers: { "Content-Type": "application/json", ...(session.token ? { Authorization: "Bearer " + session.token } : {}) },
-              body: JSON.stringify(tx)
-            });
-          } catch {}
-          const updated = getTransactions();
-          updated.push(tx);
-          saveTransactions(updated);
-          ev.target.reset();
-          refreshAll();
-          renderReceiptModal(tx);
-        };
-      }
-
-      const c = computeThreeCharts(allTx);
-      chartsSection.innerHTML = `
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px;">
-          ${c.svgDay}
-          ${c.svgWeek}
-          ${c.svgMonth}
-        </div>
-        <div style="background:#111827;border:1px solid #1f2937;border-radius:12px;padding:16px;">
-          <h3 style="margin:0 0 10px 0;">Resumen Tabular de Gastos</h3>
-          <table style="width:100%;border-collapse:collapse;font-size:14px;">
-            <thead>
-              <tr style="border-bottom:1px solid #374151;text-align:left;color:#9ca3af;">
-                <th style="padding:8px;">Periodo</th>
-                <th style="padding:8px;">Acumulado (S/)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr style="border-bottom:1px solid #1f2937;"><td style="padding:8px;">Día (Hoy)</td><td style="padding:8px;font-weight:700;">S/ ${c.dayTotal.toFixed(2)}</td></tr>
-              <tr style="border-bottom:1px solid #1f2937;"><td style="padding:8px;">Semana (Últimos 7 días)</td><td style="padding:8px;font-weight:700;">S/ ${c.weekTotal.toFixed(2)}</td></tr>
-              <tr><td style="padding:8px;">Mes (Mes actual)</td><td style="padding:8px;font-weight:700;">S/ ${c.monthTotal.toFixed(2)}</td></tr>
-            </tbody>
-          </table>
-        </div>`;
+  function initCompanyTxs() {
+    var list = readJson(TX_KEY, null);
+    if (!Array.isArray(list)) {
+      list = [
+        { id: "TX-1001", owner: session.email, type: "INGRESO", area: "Finanzas y Admin", concept: "Facturacion mensual clientes B2B", amount: 6800.00, date: "Hoy" },
+        { id: "TX-1002", owner: session.email, type: "EGRESO", area: "Desarrollo", concept: "Infraestructura cloud y licencias", amount: 1450.00, date: "Hoy" },
+        { id: "TX-1003", owner: session.email, type: "EGRESO", area: "Operaciones", concept: "Logistica y flota operativa", amount: 920.00, date: "Ayer" }
+      ];
+      writeJson(TX_KEY, list);
     }
-
-    tabMain.onclick = () => {
-      mainSection.style.display = "block";
-      chartsSection.style.display = "none";
-      tabMain.style.background = "#2563eb";
-      tabCharts.style.background = "#111827";
-    };
-    tabCharts.onclick = () => {
-      mainSection.style.display = "none";
-      chartsSection.style.display = "block";
-      tabCharts.style.background = "#2563eb";
-      tabMain.style.background = "#111827";
-    };
-
-    refreshAll();
+    return list;
   }
 
-  function renderLoginGate() {
-    document.body.innerHTML = "";
-    document.body.style.cssText = "margin:0;background:#090d16;color:#f3f4f6;font-family:system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;";
-    const expected = DEMO_USERS[ROLE_REQUIRED] || DEMO_USERS.USUARIO;
+  var activeTab = "movimientos";
 
-    const card = document.createElement("div");
-    card.style.cssText = "background:#111827;border:1px solid #1f2937;border-radius:14px;max-width:410px;width:100%;padding:24px;";
-    card.innerHTML = `
-      <div style="font-size:12px;color:#38bdf8;font-weight:700;margin-bottom:6px;">ACCESO RESTRINGIDO · ${ROLE_REQUIRED}</div>
-      <h1 style="margin:0 0 8px 0;font-size:22px;">Iniciar Sesión</h1>
-      <p style="margin:0 0 16px 0;font-size:13px;color:#9ca3af;">Ingresa tus credenciales de <strong>${ROLE_REQUIRED}</strong> para continuar.</p>
-      <form id="ft-login-form">
-        <label style="display:block;font-size:13px;color:#d1d5db;margin-bottom:4px;">Correo o usuario</label>
-        <input id="ft-user" type="text" required value="${expected.user}" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #374151;background:#090d16;color:#fff;margin-bottom:12px;"/>
-        <label style="display:block;font-size:13px;color:#d1d5db;margin-bottom:4px;">Contraseña</label>
-        <input id="ft-pass" type="password" required value="${expected.pass}" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #374151;background:#090d16;color:#fff;margin-bottom:14px;"/>
-        <div id="ft-err" style="color:#f87171;font-size:13px;margin-bottom:10px;min-height:18px;"></div>
-        <button type="submit" style="width:100%;background:#2563eb;color:#fff;border:none;border-radius:8px;padding:11px;font-weight:700;cursor:pointer;">Entrar a ${ROLE_REQUIRED}</button>
-      </form>`;
-    document.body.appendChild(card);
+  function render() {
+    var allTxs = initCompanyTxs();
+    var myTxs = allTxs.filter(function(t) { return !t.owner || t.owner.toLowerCase() === session.email.toLowerCase(); });
+    var income = 0, expense = 0;
+    var areaTotals = { "Desarrollo": 0, "Marketing": 0, "Operaciones": 0, "Finanzas y Admin": 0 };
 
-    document.getElementById("ft-login-form").onsubmit = async (e) => {
-      e.preventDefault();
-      const errEl = document.getElementById("ft-err");
-      errEl.textContent = "";
-      try {
-        const uVal = document.getElementById("ft-user").value;
-        const pVal = document.getElementById("ft-pass").value;
-        const session = await authenticate(uVal, pVal);
-        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(session));
-        renderWorkspace(session);
-      } catch (err) {
-        errEl.textContent = err.message || "Error al iniciar sesión.";
-      }
+    myTxs.forEach(function(t) {
+      var amt = Number(t.amount) || 0;
+      if (t.type === "INGRESO") income += amt;
+      else { expense += amt; areaTotals[t.area] = (areaTotals[t.area] || 0) + amt; }
+    });
+
+    var net = income - expense;
+    var margin = income > 0 ? ((net / income) * 100).toFixed(1) : "0.0";
+
+    var txRows = myTxs.map(function(t) {
+      var isIn = t.type === "INGRESO";
+      return "<tr><td><b>" + t.id + "</b><div style='font-size:11px;color:#9ca3af;'>" + t.date + "</div></td><td>" + t.concept + "</td><td>" + t.area + "</td><td><span class='badge " + (isIn ? "b-ok" : "b-err") + "'>" + t.type + "</span></td><td style='font-weight:700;color:" + (isIn ? "#34d399" : "#f87171") + ";'>" + (isIn ? "+" : "-") + "S/ " + Number(t.amount).toFixed(2) + "</td></tr>";
+    }).join("");
+
+    var areaBars = Object.keys(areaTotals).map(function(ar) {
+      var spent = areaTotals[ar]; var cap = 5000;
+      var pct = Math.min(100, Math.round((spent / cap) * 100));
+      return "<div style='margin-bottom:14px;'><div style='display:flex;justify-content:space-between;font-size:13px;'><b>" + ar + "</b><span>S/ " + spent.toFixed(2) + " / S/ " + cap.toFixed(2) + " (" + pct + "%)</span></div><div class='bar-track'><div class='bar-fill' style='width:" + pct + "%;'></div></div></div>";
+    }).join("");
+
+    var contentHtml = activeTab === "movimientos"
+      ? "<div class='grid-2'>" +
+          "<div class='card'><h3 style='margin:0 0 12px 0;font-size:15px;'>Registrar Nuevo Ingreso o Egreso</h3><form id='emp-tx-form'><label class='lbl'>Tipo</label><select id='tx-type' class='sel'><option value='EGRESO'>EGRESO (Pago / Gasto)</option><option value='INGRESO'>INGRESO (Cobro / Factura)</option></select><label class='lbl'>Area</label><select id='tx-area' class='sel'><option value='Operaciones'>Operaciones</option><option value='Desarrollo'>Desarrollo</option><option value='Marketing'>Marketing</option><option value='Finanzas y Admin'>Finanzas y Admin</option></select><label class='lbl'>Concepto</label><input id='tx-concept' class='inp' required placeholder='Ej. Pago proveedor'/><label class='lbl'>Monto (S/)</label><input id='tx-amount' type='number' step='0.01' min='0.1' class='inp' required placeholder='0.00'/><button type='submit' class='btn btn-white' style='width:100%;padding:11px;'>Registrar Movimiento</button></form></div>" +
+          "<div class='card'><h3 style='margin:0 0 12px 0;font-size:15px;'>Ejecucion por Area</h3>" + areaBars + "</div>" +
+        "</div>" +
+        "<div class='card' style='margin-top:16px;'><h3 style='margin:0 0 12px 0;font-size:15px;'>Movimientos Registrados (" + myTxs.length + ")</h3><table class='tbl'><thead><tr><th>ID / Fecha</th><th>Concepto</th><th>Area</th><th>Tipo</th><th>Monto</th></tr></thead><tbody>" + (txRows || "<tr><td colspan='5'>Sin movimientos.</td></tr>") + "</tbody></table></div>"
+      : "<div class='card'><h3 style='margin:0 0 12px 0;font-size:15px;'>Distribucion Presupuestaria por Area</h3>" + areaBars + "</div>";
+
+    document.getElementById("emp-app").innerHTML =
+      "<div class='shell'>" +
+        "<aside class='sidebar'>" +
+          "<div><div class='brand'><div class='brand-mark'><img class='brand-logo-img' src='/assets/brand/logo.png?v=3' alt='FinTrack Pro' /></div><div><div style='font-weight:800;font-size:14px;'>FinTrack Pro</div><div style='font-size:11px;color:#9ca3af;'>Portal Financiero</div></div></div>" +
+          "<button class='nav-btn " + (activeTab === "movimientos" ? "active" : "") + "' data-tab='movimientos'>Movimientos y Pagos</button>" +
+          "<button class='nav-btn " + (activeTab === "presupuesto" ? "active" : "") + "' data-tab='presupuesto'>Presupuestos por Area</button></div>" +
+          "<div style='padding-top:12px;border-top:1px solid rgba(255,255,255,0.11);'><div style='font-size:11px;color:#9ca3af;margin-bottom:8px;'><b>" + session.company + "</b><br/>" + session.email + "</div><button id='emp-logout' class='btn btn-red' style='width:100%;'>Cerrar sesion</button></div>" +
+        "</aside>" +
+        "<main class='main-area'>" +
+          "<div class='topbar'><div><h1 style='margin:0;font-size:21px;font-weight:800;'>" + session.company + "</h1><div style='font-size:12px;color:#9ca3af;'>Cuenta: " + session.email + "</div></div><span class='badge b-ok'>Sesion Encriptada Activa</span></div>" +
+          "<div class='kpi-grid'>" +
+            "<div class='kpi-card'><div class='kpi-val' style='color:#34d399;'>S/ " + income.toFixed(2) + "</div><div class='kpi-lbl'>Ingresos Totales</div></div>" +
+            "<div class='kpi-card'><div class='kpi-val' style='color:#f87171;'>S/ " + expense.toFixed(2) + "</div><div class='kpi-lbl'>Egresos Totales</div></div>" +
+            "<div class='kpi-card'><div class='kpi-val'>S/ " + net.toFixed(2) + "</div><div class='kpi-lbl'>Flujo Neto</div></div>" +
+            "<div class='kpi-card'><div class='kpi-val' style='color:#38bdf8;'>" + margin + "%</div><div class='kpi-lbl'>Margen Neto</div></div>" +
+          "</div>" +
+          contentHtml +
+        "</main>" +
+      "</div>";
+
+    document.querySelectorAll(".nav-btn").forEach(function(b) {
+      b.onclick = function() { activeTab = b.getAttribute("data-tab"); render(); };
+    });
+
+    document.getElementById("emp-logout").onclick = function() {
+      ["fintrack_token_empresa","fintrack_token_EMPRESA","fintrack_token_financiero","fintrack_token","fintrack_user_empresa","fintrack_user_EMPRESA","fintrack_user_financiero","fintrack_user"].forEach(function(k) { localStorage.removeItem(k); });
+      window.location.replace(LOGIN_PATH);
     };
+
+    var txForm = document.getElementById("emp-tx-form");
+    if (txForm) {
+      txForm.onsubmit = function(ev) {
+        ev.preventDefault();
+        var type = document.getElementById("tx-type").value;
+        var area = document.getElementById("tx-area").value;
+        var concept = document.getElementById("tx-concept").value.trim();
+        var amount = parseFloat(document.getElementById("tx-amount").value);
+        if (!concept || isNaN(amount) || amount <= 0) return;
+        allTxs.unshift({ id: "TX-" + Math.floor(1000 + Math.random() * 9000), owner: session.email, type: type, area: area, concept: concept, amount: amount, date: "Ahora" });
+        writeJson(TX_KEY, allTxs);
+        render();
+      };
+    }
   }
 
-  const saved = sessionStorage.getItem(STORAGE_KEY);
-  if (saved) {
-    try {
-      const parsed = JSON.parse(saved);
-      if (parsed && parsed.role === ROLE_REQUIRED) {
-        renderWorkspace(parsed);
-        return;
-      }
-    } catch {}
-  }
-  renderLoginGate();
+  render();
 })();
 </script>
 </body>

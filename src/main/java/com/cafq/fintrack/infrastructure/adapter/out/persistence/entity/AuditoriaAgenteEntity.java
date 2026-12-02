@@ -1,4 +1,4 @@
-package com.fintrack.pro.infrastructure.adapter.out.persistence.springdata;
+package com.cafq.fintrack.infrastructure.adapter.out.persistence.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
@@ -26,16 +26,20 @@ public class AuditoriaAgenteEntity {
     @Column(name = "consultado_en", nullable = false)
     private LocalDateTime consultadoEn = LocalDateTime.now();
 
+    public AuditoriaAgenteEntity() {}
+
+    public AuditoriaAgenteEntity(String pregunta, String respuesta, int pasosUsados, long latenciaMs) {
+        this.pregunta = pregunta;
+        this.respuesta = respuesta;
+        this.pasosUsados = pasosUsados;
+        this.latenciaMs = latenciaMs;
+        this.consultadoEn = LocalDateTime.now();
+    }
+
     public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
     public String getPregunta() { return pregunta; }
-    public void setPregunta(String pregunta) { this.pregunta = pregunta; }
     public String getRespuesta() { return respuesta; }
-    public void setRespuesta(String respuesta) { this.respuesta = respuesta; }
     public int getPasosUsados() { return pasosUsados; }
-    public void setPasosUsados(int pasosUsados) { this.pasosUsados = pasosUsados; }
     public long getLatenciaMs() { return latenciaMs; }
-    public void setLatenciaMs(long latenciaMs) { this.latenciaMs = latenciaMs; }
     public LocalDateTime getConsultadoEn() { return consultadoEn; }
-    public void setConsultadoEn(LocalDateTime consultadoEn) { this.consultadoEn = consultadoEn; }
 }

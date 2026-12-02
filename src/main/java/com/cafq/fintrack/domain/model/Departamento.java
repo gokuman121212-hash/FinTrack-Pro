@@ -52,6 +52,11 @@ public class Departamento {
         }
     }
 
+    public void restaurarMontos(BigDecimal presupuestoAnterior, BigDecimal gastoAnterior) {
+        this.presupuestoMensual = presupuestoAnterior;
+        this.gastoAcumulado = gastoAnterior;
+    }
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getEmpresa() { return empresa; }

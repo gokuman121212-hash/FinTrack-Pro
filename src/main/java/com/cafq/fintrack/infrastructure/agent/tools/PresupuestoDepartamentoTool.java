@@ -1,10 +1,12 @@
-package com.fintrack.pro.infrastructure.agent.tools;
+package com.cafq.fintrack.infrastructure.agent.tools;
 
-import com.fintrack.pro.domain.model.PresupuestoEstado;
-import com.fintrack.pro.domain.port.in.ConsultarPresupuestoUseCase;
-import com.fintrack.pro.infrastructure.agent.Herramienta;
+import com.cafq.fintrack.domain.model.Departamento;
+import com.cafq.fintrack.domain.port.in.ConsultarPresupuestoUseCase;
+import com.cafq.fintrack.infrastructure.agent.Herramienta;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.springframework.stereotype.Component;
+
+import java.math.BigDecimal;
 
 @Component
 public class PresupuestoDepartamentoTool implements Herramienta {
@@ -22,7 +24,7 @@ public class PresupuestoDepartamentoTool implements Herramienta {
 
     @Override
     public String descripcion() {
-        return "Consulta presupuesto mensual, gasto acumulado, saldo disponible, porcentaje usado y alerta de un departamento.";
+        return "Consulta presupuesto mensual, gasto acumulado, saldo disponible, porcentaje de uso y estado de un departamento.";
     }
 
     @Override
@@ -36,11 +38,12 @@ public class PresupuestoDepartamentoTool implements Herramienta {
             throw new IllegalArgumentException("El parametro departamentoId es obligatorio.");
         }
         long id = entrada.get("departamentoId").asLong();
-        PresupuestoEstado estado = consultarPresupuestoUseCase.consultarPorDepartamento(id);
+        Departamento d = consultarPresupuestoUseCase.obtenerPorId(id);
+        BigDecimal saldo = consultarPresupuestoUseCase.calcularSaldoDisponible(id);
         return String.format(
-                "Departamento: %s (ID %d) | Presupuesto: S/ %.2f | Gastado: S/ %.2f | Saldo: S/ %.2f | Uso: %.2f%% | Estado: %s",
-                estado.departamentoNombre(), estado.departamentoId(), estado.presupuestoMensual(),
-                estado.gastoAcumulado(), estado.saldoDisponible(), estado.porcentajeUsado(), estado.alerta()
+                "Departamento: %s (ID %d) | Presupuesto: S/ %.2f | Gastado: S/ %.2f | Saldo: S/ %.2f | Uso: %s%% | Estado: %s",
+                d.getNombre(), d.getId(), d.getPresupuestoMensual(), d.getGastoAcumulado(),
+                saldo, d.calcularPorcentajeUso(), d.evaluarEstado()
         );
     }
 }

@@ -54,6 +54,8 @@ public class SecurityConfig {
                     "/empleado.html",
                     "/notas.html",
                     "/app.js",
+                    "/assets/**",
+                    "/favicon.ico",
                     "/api/auth/**",
                     "/api/vistas",
                     "/h2-console/**"
